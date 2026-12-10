@@ -1,0 +1,808 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #7952c8;
+    --primary-dark: #6841b5;
+    --bg: #f5f1fc;
+    --text: #30264b;
+    --muted: #89839c;
+    --border: #eee7f7;
+    --light-purple: #eee5ff;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ================= LAYOUT ================= */
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: linear-gradient(160deg, #7855e7, #6944df, #8059e8);
+    color: white;
+    padding: 28px 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 40px;
+    padding-left: 12px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: white;
+    color: #7048df;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 15px;
+    border-radius: 12px;
+    color: rgba(255,255,255,.9);
+    font-size: 13px;
+    font-weight: 500;
+    transition: .2s;
+}
+
+.menu a i {
+    width: 22px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: rgba(255,255,255,.2);
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 35px 10px 10px;
+    text-align: center;
+    color: rgba(255,255,255,.85);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.sidebar-footer > i:first-child {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.heart {
+    color: #e4cfff;
+    margin-top: 15px;
+    font-size: 20px;
+}
+
+/* ================= MAIN ================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    height: 75px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    box-shadow: 0 3px 15px rgba(70,45,120,.05);
+}
+
+.topbar-subtitle {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.top-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #eee5ff;
+    color: var(--primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+}
+
+.page-content {
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 35px 40px;
+}
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    font-size: 30px;
+    font-weight: 800;
+    color: #30205d;
+    margin-bottom: 10px;
+}
+
+.page-header h1 i {
+    color: var(--primary);
+}
+
+.page-header p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* ================= MESSAGE ================= */
+
+.message {
+    padding: 15px 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.success {
+    background: #e6f8ee;
+    color: #16834a;
+    border: 1px solid #c7eed7;
+}
+
+.error {
+    background: #fff0f0;
+    color: #c0392b;
+    border: 1px solid #ffd5d5;
+}
+
+/* ================= WEEK CARD ================= */
+
+.week-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: linear-gradient(120deg, #eee5ff, #f7f2ff);
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.week-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #34265b;
+}
+
+.week-card h3 i {
+    color: var(--primary);
+    margin-right: 8px;
+}
+
+.week-card p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.week-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.week-actions a {
+    padding: 11px 15px;
+    border: 1px solid #ded2f5;
+    border-radius: 9px;
+    color: var(--primary);
+    background: white;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.week-actions a:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.week-actions .today-btn {
+    background: var(--primary);
+    color: white;
+}
+
+/* ================= SCHEDULE CARD ================= */
+
+.schedule-card {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid #eee8f8;
+    box-shadow: 0 8px 25px rgba(92,65,145,.06);
+    margin-bottom: 25px;
+}
+
+.card-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.card-title h3 {
+    font-size: 18px;
+    color: #34265b;
+    margin-bottom: 7px;
+}
+
+.card-title h3 i {
+    color: var(--primary);
+    margin-right: 8px;
+}
+
+.card-title p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* ================= EMPTY STATE ================= */
+
+.empty-state {
+    text-align: center;
+    padding: 45px 15px;
+    color: var(--muted);
+}
+
+.empty-state > i {
+    font-size: 55px;
+    color: #c9b5ed;
+    margin-bottom: 20px;
+}
+
+.empty-state h3 {
+    color: #49366d;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    font-size: 13px;
+}
+
+/* ================= WEEKLY TIMETABLE ================= */
+
+.timetable-scroll {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e9def7;
+    border-radius: 12px;
+}
+
+.timetable {
+    width: 100%;
+    min-width: 1000px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+}
+
+.timetable thead th {
+    background: linear-gradient(135deg, #7952c8, #9168dc);
+    color: white;
+    padding: 17px 8px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    border-right: 1px solid rgba(255,255,255,.15);
+}
+
+.timetable thead th:first-child {
+    border-top-left-radius: 11px;
+}
+
+.timetable thead th:last-child {
+    border-top-right-radius: 11px;
+    border-right: none;
+}
+
+.timetable th.time-column {
+    width: 90px;
+}
+
+.timetable tbody td {
+    height: 75px;
+    padding: 6px;
+    vertical-align: top;
+    border-right: 1px solid #eee7f7;
+    border-bottom: 1px solid #eee7f7;
+    background: white;
+}
+
+.timetable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.timetable tbody td:last-child {
+    border-right: none;
+}
+
+.timetable td.time-column {
+    width: 90px;
+    background: #f5f1fc;
+    color: #7952c8;
+    font-weight: 700;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 12px;
+}
+
+.timetable tbody tr:hover td {
+    background-color: #fcfaff;
+}
+
+.timetable tbody tr:hover td.time-column {
+    background: #eee5ff;
+}
+
+/* Thẻ môn học */
+
+.lesson-card {
+    background: linear-gradient(135deg, #eee5ff, #f7f2ff);
+    border-left: 4px solid #7952c8;
+    border-radius: 8px;
+    padding: 9px 7px;
+    margin: 2px 0;
+    color: #5b4591;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+    transition: .2s;
+}
+
+.lesson-card:hover {
+    background: #e5d8ff;
+    box-shadow: 0 3px 10px rgba(121,82,200,.12);
+    transform: translateY(-1px);
+}
+
+.lesson-name {
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 6px;
+}
+
+.lesson-time,
+.lesson-room {
+    margin-top: 4px;
+    font-size: 10px;
+    line-height: 1.5;
+    color: #745e9d;
+}
+
+.lesson-card i {
+    margin-right: 3px;
+    color: #7952c8;
+}
+
+.timetable-note {
+    margin-top: 18px;
+    color: #8b7aa9;
+    font-size: 12px;
+}
+
+.timetable-note i {
+    color: var(--primary);
+    margin-right: 6px;
+}
+
+/* ================= SCHEDULE LIST ================= */
+
+.schedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.schedule-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid #eee7f7;
+    border-radius: 14px;
+    background: #fdfbff;
+    transition: .2s;
+}
+
+.schedule-item:hover {
+    border-color: #c9b5ed;
+    box-shadow: 0 5px 15px rgba(121,82,200,.07);
+}
+
+.date-box {
+    width: 75px;
+    min-width: 75px;
+    height: 75px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #7952c8, #a985e6);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.date-box span {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.date-box small {
+    font-size: 11px;
+}
+
+.schedule-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.schedule-info h4 {
+    font-size: 16px;
+    color: #34265b;
+    margin-bottom: 10px;
+}
+
+.schedule-info p {
+    font-size: 12px;
+    color: #817895;
+    margin-top: 7px;
+    overflow-wrap: anywhere;
+}
+
+.schedule-info p i {
+    color: var(--primary);
+    margin-right: 7px;
+}
+
+.schedule-info .notes {
+    color: #9b8bb7;
+}
+
+/* ================= ACTION BUTTONS ================= */
+
+.schedule-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.schedule-actions form {
+    margin: 0;
+    display: flex;
+}
+
+.edit-btn,
+.delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.edit-btn {
+    background: #eee5ff;
+    color: #7952c8;
+}
+
+.delete-btn {
+    background: #fff0f0;
+    color: #cf4c4c;
+    width: 100%;
+}
+
+.edit-btn:hover {
+    background: #dfd0ff;
+}
+
+.delete-btn:hover {
+    background: #ffdede;
+}
+
+/* ================= FORM ================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #44365f;
+    margin-bottom: 10px;
+}
+
+.form-group input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ded6ef;
+    border-radius: 10px;
+    background: #fcfbff;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(121,82,200,.09);
+}
+
+/* ================= DAYS CHECKBOX ================= */
+
+.days-checkbox {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.days-checkbox label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: #f5f1fc;
+    border: 1px solid #ded3f8;
+    border-radius: 10px;
+    cursor: pointer;
+    color: #5b4591;
+    font-size: 13px;
+    margin-bottom: 0;
+    transition: .2s;
+}
+
+.days-checkbox label:hover {
+    background: #eee5ff;
+    border-color: #7952c8;
+}
+
+.days-checkbox input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    margin: 0;
+    accent-color: #7952c8;
+    cursor: pointer;
+}
+
+/* ================= SAVE BUTTON ================= */
+
+.primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #7952c8, #9168dc);
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.primary-btn:hover {
+    background: linear-gradient(135deg, #6841b5, #8056cd);
+    transform: translateY(-2px);
+}
+
+.cancel-btn {
+    display: inline-block;
+    margin-left: 15px;
+    color: #8b7aa9;
+    font-size: 13px;
+}
+
+.cancel-btn:hover {
+    color: var(--primary);
+}
+
+/* ================= FOOTER ================= */
+
+.page-footer {
+    text-align: center;
+    padding: 25px 10px;
+    color: #aaa2ba;
+    font-size: 11px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1100px) {
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .page-content {
+        padding: 25px 20px;
+    }
+}
+
+@media (max-width: 750px) {
+    .sidebar {
+        width: 70px;
+        min-width: 70px;
+        padding: 20px 8px;
+    }
+
+    .brand {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .brand span,
+    .menu a span,
+    .sidebar-footer {
+        display: none;
+    }
+
+    .menu a {
+        justify-content: center;
+        padding: 15px 5px;
+    }
+
+    .topbar {
+        padding: 0 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .schedule-item {
+        flex-wrap: wrap;
+    }
+
+    .schedule-actions {
+        flex-direction: row;
+        width: 100%;
+        margin-left: 95px;
+    }
+}
+
+@media (max-width: 500px) {
+    .page-header h1 {
+        font-size: 24px;
+    }
+
+    .schedule-card {
+        padding: 18px;
+    }
+
+    .schedule-item {
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .schedule-info h4 {
+        font-size: 14px;
+    }
+
+    .schedule-actions {
+        margin-left: 0;
+    }
+
+    .primary-btn {
+        width: 100%;
+    }
+
+    .cancel-btn {
+        margin: 15px 0 0;
+    }
+}
+.topbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 18px 30px;
+}
+
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.notification-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3edff;
+    color: #7952c8;
+    border-radius: 50%;
+    font-size: 18px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.notification-icon:hover {
+    background: #7952c8;
+    color: white;
+}
+
+.user-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #44345f;
+}

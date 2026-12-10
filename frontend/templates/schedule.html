@@ -1,0 +1,613 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch học | EduPlan</title>
+
+    <link rel="stylesheet" th:href="@{/css/schedule.css}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <span>EduPlan</span>
+        </div>
+
+        <nav class="menu">
+            <a th:href="@{/dashboard}">
+                <i class="fa-solid fa-house"></i>
+                <span>Trang chủ</span>
+            </a>
+
+            <a th:href="@{/subjects}">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Quản lý môn học</span>
+            </a>
+
+            <a th:href="@{/plans}">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Quản lý kế hoạch</span>
+            </a>
+
+            <a th:href="@{/tasks}">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Quản lý nhiệm vụ</span>
+            </a>
+
+            <a class="active" th:href="@{/schedule}">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Lịch học</span>
+            </a>
+
+            <a th:href="@{/statistics}">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Thống kê tiến độ</span>
+            </a>
+
+            <a th:href="@{/dashboard#notifications}">
+                <i class="fa-solid fa-bell"></i>
+                <span>Thông báo</span>
+            </a>
+
+            <a th:href="@{/dashboard#documents}">
+                <i class="fa-solid fa-folder-open"></i>
+                <span>Tài liệu học tập</span>
+            </a>
+
+            <a th:href="@{/profile}">
+                <i class="fa-solid fa-user"></i>
+                <span>Thông tin cá nhân</span>
+            </a>
+
+            <a th:href="@{/login}" class="logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Đăng xuất</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <p>
+                Học hôm nay<br>
+                <strong>Thành công ngày mai!</strong>
+            </p>
+            <i class="fa-solid fa-heart heart"></i>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+		<header class="topbar">
+
+		    <div class="topbar-user">
+
+		        <!-- CHUÔNG THÔNG BÁO -->
+		        <a th:href="@{/dashboard#notifications}"
+		           class="notification-icon"
+		           title="Thông báo">
+		            <i class="fa-solid fa-bell"></i>
+		        </a>
+
+		        <!-- TÊN NGƯỜI ĐĂNG NHẬP -->
+		        <span class="user-name"
+		              th:text="${session.userName}">
+		            Sinh viên
+		        </span>
+
+		    </div>
+
+		</header>
+		
+            <!-- PAGE HEADER -->
+            <div class="page-header">
+                <div>
+                    <h1>
+                        <i class="fa-solid fa-calendar-days"></i>
+                        Lịch học
+                    </h1>
+                    <p>Theo dõi và sắp xếp thời gian học tập của bạn</p>
+                </div>
+            </div>
+
+            <!-- THÔNG BÁO -->
+            <div class="message success"
+                 th:if="${successMessage}"
+                 th:text="${successMessage}">
+            </div>
+
+            <div class="message error"
+                 th:if="${errorMessage}"
+                 th:text="${errorMessage}">
+            </div>
+
+            <!-- THỜI KHÓA BIỂU TUẦN -->
+            <section class="schedule-card">
+
+                <div class="card-title">
+                    <div>
+                        <h3>
+                            <i class="fa-solid fa-calendar-week"></i>
+                            Thời khóa biểu tuần
+                        </h3>
+                        <p>Lịch học từ Thứ 2 đến Chủ nhật theo buổi sáng và chiều</p>
+                    </div>
+                </div>
+
+                <!-- CHƯA CÓ LỊCH -->
+                <div class="empty-state"
+                     th:if="${#lists.isEmpty(schedules)}">
+
+                    <i class="fa-regular fa-calendar-xmark"></i>
+
+                    <h3>Chưa có lịch học</h3>
+
+                    <p>
+                        Hãy thêm học phần để xem thời khóa biểu của bạn nhé!
+                    </p>
+                </div>
+
+                <!-- BẢNG THỜI KHÓA BIỂU -->
+                <div class="timetable-scroll"
+                     th:unless="${#lists.isEmpty(schedules)}">
+
+                    <table class="timetable">
+
+                        <thead>
+                        <tr>
+                            <th class="time-column">Khung giờ</th>
+                            <th>Thứ 2</th>
+                            <th>Thứ 3</th>
+                            <th>Thứ 4</th>
+                            <th>Thứ 5</th>
+                            <th>Thứ 6</th>
+                            <th>Thứ 7</th>
+                            <th>Chủ nhật</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+							<!-- BUỔI SÁNG -->
+							<tr>
+							    <td class="time-column">Sáng</td>
+
+							    <td th:each="day : ${#numbers.sequence(1, 7)}"
+							        class="timetable-cell">
+
+							        <div th:each="item : ${schedules}"
+							             th:if="${item.dayOfWeek == day
+							             and item.startTime != null
+							             and item.startTime.hour < 12}"
+							             class="lesson-card">
+
+							            <div class="lesson-name" th:text="${item.subjectName}">
+							                Cơ sở dữ liệu
+							            </div>
+
+							            <div class="lesson-time">
+							                <i class="fa-regular fa-clock"></i>
+							                <span th:text="${#temporals.format(item.startTime, 'H:mm')}"></span>
+							                -
+							                <span th:text="${#temporals.format(item.endTime, 'H:mm')}"></span>
+							            </div>
+
+							            <div class="lesson-room">
+							                <i class="fa-solid fa-location-dot"></i>
+							                <span th:text="${item.room}">A8.21</span>
+							            </div>
+							        </div>
+							    </td>
+							</tr>
+
+							<!-- BUỔI CHIỀU -->
+							<tr>
+							    <td class="time-column">Chiều</td>
+
+							    <td th:each="day : ${#numbers.sequence(1, 7)}"
+							        class="timetable-cell">
+
+							        <div th:each="item : ${schedules}"
+							             th:if="${item.dayOfWeek == day
+							             and item.startTime != null
+							             and item.startTime.hour >= 12}"
+							             class="lesson-card">
+
+							            <div class="lesson-name" th:text="${item.subjectName}">
+							                Lập trình Java
+							            </div>
+
+							            <div class="lesson-time">
+							                <i class="fa-regular fa-clock"></i>
+							                <span th:text="${#temporals.format(item.startTime, 'H:mm')}"></span>
+							                -
+							                <span th:text="${#temporals.format(item.endTime, 'H:mm')}"></span>
+							            </div>
+
+							            <div class="lesson-room">
+							                <i class="fa-solid fa-location-dot"></i>
+							                <span th:text="${item.room}">A8.21</span>
+							            </div>
+							        </div>
+							    </td>
+							</tr>
+                            <!-- MỖI CỘT LÀ MỘT NGÀY -->
+                            <td th:each="day : ${#numbers.sequence(1, 7)}"
+                                class="timetable-cell">
+
+                                <!-- LỊCH HỌC TRONG Ô -->
+                                <div th:each="item : ${schedules}"
+                                     th:if="${item.dayOfWeek == day
+                                     and item.startTime != null
+                                     and item.startTime.hour == hour}"
+                                     class="lesson-card">
+
+                                    <div class="lesson-name"
+                                         th:text="${item.subjectName}">
+                                        Tên môn học
+                                    </div>
+
+                                    <div class="lesson-time">
+                                        <i class="fa-regular fa-clock"></i>
+
+                                        <span th:text="${#temporals.format(item.startTime, 'HH:mm')}">
+                                            08:00
+                                        </span>
+
+                                        -
+
+                                        <span th:text="${#temporals.format(item.endTime, 'HH:mm')}">
+                                            10:00
+                                        </span>
+                                    </div>
+
+                                    <div class="lesson-room"
+                                         th:if="${item.room != null and !item.room.isEmpty()}">
+
+                                        <i class="fa-solid fa-location-dot"></i>
+
+                                        <span th:text="${item.room}">
+                                            A203
+                                        </span>
+                                    </div>
+
+                                </div>
+
+                            </td>
+                        </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- CHÚ THÍCH -->
+                <div class="timetable-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Lịch học được hiển thị theo ngày và giờ bắt đầu.
+                </div>
+
+            </section>
+
+            <!-- FORM THÊM / SỬA LỊCH -->
+            <section class="schedule-card add-card">
+
+                <div class="card-title">
+                    <div>
+                        <h3>
+                            <i class="fa-solid fa-calendar-plus"></i>
+
+                            <span th:text="${editing ? 'Cập nhật học phần' : 'Thêm học phần mới'}">
+                                Thêm học phần mới
+                            </span>
+                        </h3>
+
+                        <p>Điền thông tin môn học và thời gian học phần</p>
+                    </div>
+                </div>
+
+                <form th:action="@{/schedule/save}" method="post">
+
+                    <!-- ID LỊCH -->
+                    <input type="hidden"
+                           name="id"
+                           th:value="${editing ? editSchedule.id : ''}">
+
+                    <!-- ID NHÓM LỊCH -->
+                    <input type="hidden"
+                           name="scheduleGroupId"
+                           th:value="${editSchedule.scheduleGroupId}">
+
+                    <div class="form-grid">
+
+                        <!-- TÊN MÔN -->
+                        <div class="form-group">
+                            <label>Tên môn học</label>
+
+                            <input type="text"
+                                   name="subjectName"
+                                   th:value="${editSchedule.subjectName}"
+                                   placeholder="Ví dụ: Lập trình Java"
+                                   required>
+                        </div>
+
+                        <!-- NGÀY BẮT ĐẦU -->
+                        <div class="form-group">
+                            <label>Ngày bắt đầu học phần</label>
+
+                            <input type="date"
+                                   name="startDate"
+                                   th:value="${editSchedule.startDate != null ? editSchedule.startDate : ''}"
+                                   required>
+                        </div>
+
+                        <!-- NGÀY KẾT THÚC -->
+                        <div class="form-group">
+                            <label>Ngày kết thúc học phần</label>
+
+                            <input type="date"
+                                   name="endDate"
+                                   th:value="${editSchedule.endDate != null ? editSchedule.endDate : ''}"
+                                   required>
+                        </div>
+
+                        <!-- NGÀY HỌC -->
+                        <div class="form-group">
+                            <label>Ngày học trong tuần</label>
+
+                            <div class="days-checkbox">
+
+                                <label>
+                                    <input type="checkbox"
+                                           name="days"
+                                           value="1"
+                                           th:checked="${selectedDays != null and selectedDays.contains(1)}">
+                                    Thứ 2
+                                </label>
+
+                                <label>
+                                    <input type="checkbox"
+                                           name="days"
+                                           value="2"
+                                           th:checked="${selectedDays != null and selectedDays.contains(2)}">
+                                    Thứ 3
+                                </label>
+
+                                <label>
+                                    <input type="checkbox"
+                                           name="days"
+                                           value="3"
+                                           th:checked="${selectedDays != null and selectedDays.contains(3)}">
+                                    Thứ 4
+                                </label>
+
+                                <label>
+                                    <input type="checkbox"
+                                           name="days"
+                                           value="4"
+                                           th:checked="${selectedDays != null and selectedDays.contains(4)}">
+                                    Thứ 5
+                                </label>
+
+                                <label>
+                                    <input type="checkbox"
+                                           name="days"
+                                           value="5"
+                                           th:checked="${selectedDays != null and selectedDays.contains(5)}">
+                                    Thứ 6
+                                </label>
+
+                                <label>
+                                    <input type="checkbox"
+                                           name="days"
+                                           value="6"
+                                           th:checked="${selectedDays != null and selectedDays.contains(6)}">
+                                    Thứ 7
+                                </label>
+
+                                <label>
+                                    <input type="checkbox"
+                                           name="days"
+                                           value="7"
+                                           th:checked="${selectedDays != null and selectedDays.contains(7)}">
+                                    Chủ nhật
+                                </label>
+
+                            </div>
+                        </div>
+
+                        <!-- GIỜ BẮT ĐẦU -->
+                        <div class="form-group">
+                            <label>Giờ bắt đầu (24 giờ)</label>
+
+                            <input type="text"
+                                   name="startTime"
+                                   th:value="${editSchedule.startTime != null ? #temporals.format(editSchedule.startTime, 'HH:mm') : '13:00'}"
+                                   placeholder="13:00"
+                                   pattern="([01][0-9]|2[0-3]):[0-5][0-9]"
+                                   title="Nhập giờ theo định dạng 24 giờ, ví dụ 13:00"
+                                   required>
+                        </div>
+
+                        <!-- GIỜ KẾT THÚC -->
+                        <div class="form-group">
+                            <label>Giờ kết thúc (24 giờ)</label>
+
+                            <input type="text"
+                                   name="endTime"
+                                   th:value="${editSchedule.endTime != null ? #temporals.format(editSchedule.endTime, 'HH:mm') : '17:30'}"
+                                   placeholder="17:30"
+                                   pattern="([01][0-9]|2[0-3]):[0-5][0-9]"
+                                   title="Nhập giờ theo định dạng 24 giờ, ví dụ 17:30"
+                                   required>
+                        </div>
+
+                        <!-- PHÒNG HỌC -->
+                        <div class="form-group">
+                            <label>Phòng học</label>
+
+                            <input type="text"
+                                   name="room"
+                                   th:value="${editSchedule.room}"
+                                   placeholder="Ví dụ: A203">
+                        </div>
+
+                        <!-- GHI CHÚ -->
+                        <div class="form-group">
+                            <label>Ghi chú</label>
+
+                            <input type="text"
+                                   name="notes"
+                                   th:value="${editSchedule.notes}"
+                                   placeholder="Nội dung cần chuẩn bị">
+                        </div>
+
+                    </div>
+
+                    <!-- NÚT LƯU -->
+                    <button class="primary-btn" type="submit">
+                        <i class="fa-solid fa-floppy-disk"></i>
+
+                        <span th:text="${editing ? 'Lưu cập nhật' : 'Thêm học phần'}">
+                            Thêm học phần
+                        </span>
+                    </button>
+
+                    <!-- NÚT HỦY SỬA -->
+                    <a th:if="${editing}"
+                       th:href="@{/schedule}"
+                       class="cancel-btn">
+                        Hủy chỉnh sửa
+                    </a>
+
+                </form>
+            </section>
+
+            <!-- DANH SÁCH LỊCH HỌC CHI TIẾT -->
+            <section class="schedule-card">
+
+                <div class="card-title">
+                    <div>
+                        <h3>
+                            <i class="fa-solid fa-book-open"></i>
+                            Danh sách học phần
+                        </h3>
+                        <p>Thông tin chi tiết các môn học đã đăng ký</p>
+                    </div>
+                </div>
+
+                <div class="empty-state"
+                     th:if="${#lists.isEmpty(schedules)}">
+
+                    <p>Chưa có học phần nào được đăng ký.</p>
+                </div>
+
+                <div class="schedule-list"
+                     th:unless="${#lists.isEmpty(schedules)}">
+
+                    <div class="schedule-item"
+                         th:each="item : ${schedules}">
+
+                        <div class="date-box">
+                            <i class="fa-solid fa-calendar"></i>
+                            <small>Học phần</small>
+                        </div>
+
+                        <div class="schedule-info">
+
+                            <h4 th:text="${item.subjectName}">
+                                Tên môn học
+                            </h4>
+
+                            <p>
+                                <i class="fa-solid fa-calendar-days"></i>
+
+                                <strong th:text="${item.dayOfWeek == 1 ? 'Thứ 2' :
+                                                 item.dayOfWeek == 2 ? 'Thứ 3' :
+                                                 item.dayOfWeek == 3 ? 'Thứ 4' :
+                                                 item.dayOfWeek == 4 ? 'Thứ 5' :
+                                                 item.dayOfWeek == 5 ? 'Thứ 6' :
+                                                 item.dayOfWeek == 6 ? 'Thứ 7' :
+                                                 item.dayOfWeek == 7 ? 'Chủ nhật' :
+                                                 'Chưa xác định'}">
+                                </strong>
+
+                                |
+
+                                <span th:text="${item.startDate != null ? #temporals.format(item.startDate, 'dd/MM/yyyy') : 'Chưa có ngày'}"></span>
+
+                                -
+
+                                <span th:text="${item.endDate != null ? #temporals.format(item.endDate, 'dd/MM/yyyy') : 'Chưa có ngày'}"></span>
+                            </p>
+
+                            <p>
+                                <i class="fa-regular fa-clock"></i>
+
+                                <span th:text="${item.startTime != null ? #temporals.format(item.startTime, 'HH:mm') : '--:--'}"></span>
+
+                                -
+
+                                <span th:text="${item.endTime != null ? #temporals.format(item.endTime, 'HH:mm') : '--:--'}"></span>
+                            </p>
+
+                            <p>
+                                <i class="fa-solid fa-location-dot"></i>
+
+                                <span th:text="${item.room != null and !item.room.isEmpty() ? item.room : 'Chưa có phòng học'}"></span>
+                            </p>
+
+                            <p class="notes"
+                               th:if="${item.notes != null and !item.notes.isEmpty()}">
+
+                                <i class="fa-regular fa-note-sticky"></i>
+                                <span th:text="${item.notes}"></span>
+                            </p>
+
+                        </div>
+
+                        <div class="schedule-actions">
+
+                            <a class="edit-btn"
+                               th:href="@{/schedule(editId=${item.id})}">
+                                <i class="fa-solid fa-pen"></i>
+                                Sửa
+                            </a>
+
+                            <form th:action="@{/schedule/delete/{id}(id=${item.id})}"
+                                  method="post"
+                                  onsubmit="return confirm('Bạn có chắc muốn xóa toàn bộ nhóm lịch học của môn này không?')">
+
+                                <button class="delete-btn" type="submit">
+                                    <i class="fa-solid fa-trash"></i>
+                                    Xóa
+                                </button>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="page-footer">
+                EduPlan - Đồng hành cùng hành trình học tập của bạn
+            </footer>
+
+        </div>
+    </main>
+</div>
+</body>
+</html>

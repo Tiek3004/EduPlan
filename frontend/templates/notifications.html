@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Thông báo | EduPlan</title>
+
+    <link rel="stylesheet" th:href="@{/css/notifications.css}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>EduPlan</span>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-title">MENU CHÍNH</p>
+
+            <a href="/dashboard">
+                <i class="fa-solid fa-house"></i>
+                <span>Trang chủ</span>
+            </a>
+
+            <a href="/subjects">
+                <i class="fa-solid fa-book"></i>
+                <span>Quản lý môn học</span>
+            </a>
+
+            <a href="/plans">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Quản lý kế hoạch</span>
+            </a>
+
+            <a href="/tasks">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Quản lý nhiệm vụ</span>
+            </a>
+
+            <a href="/schedule">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Lịch học</span>
+            </a>
+
+            <a href="/statistics">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Thống kê tiến độ</span>
+            </a>
+
+            <a href="/notifications" class="active">
+                <i class="fa-solid fa-bell"></i>
+                <span>Thông báo</span>
+            </a>
+
+            <a href="/dashboard#documents">
+                <i class="fa-solid fa-folder"></i>
+                <span>Tài liệu học tập</span>
+            </a>
+
+            <a href="/profile">
+                <i class="fa-solid fa-user"></i>
+                <span>Thông tin cá nhân</span>
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <a href="/login">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Đăng xuất</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-user">
+
+                <a href="/notifications" class="notification-icon" title="Thông báo">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="bell-dot" id="bellDot"></span>
+                </a>
+
+                <span class="user-name" th:text="${session.userName}">
+                    Sinh viên
+                </span>
+
+            </div>
+
+        </header>
+
+        <!-- CONTENT -->
+        <section class="content">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Thông báo</h1>
+                    <p>Theo dõi những cập nhật và nhắc nhở học tập của bạn</p>
+                </div>
+
+                <button class="mark-all-btn" onclick="markAllRead()">
+                    <i class="fa-solid fa-check-double"></i>
+                    Đánh dấu tất cả đã đọc
+                </button>
+
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+
+                    <div>
+                        <p>Tổng thông báo</p>
+                        <h2 id="totalCount">3</h2>
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+
+                    <div>
+                        <p>Chưa đọc</p>
+                        <h2 id="unreadCount">2</h2>
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-envelope-open"></i>
+                    </div>
+
+                    <div>
+                        <p>Đã đọc</p>
+                        <h2 id="readCount">1</h2>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- NOTIFICATION PANEL -->
+            <div class="notification-panel">
+
+                <div class="panel-header">
+
+                    <h2>Danh sách thông báo</h2>
+
+                    <div class="filter-buttons">
+
+                        <button class="filter active"
+                                onclick="filterNotifications('all', this)">
+                            Tất cả
+                        </button>
+
+                        <button class="filter"
+                                onclick="filterNotifications('unread', this)">
+                            Chưa đọc
+                        </button>
+
+                        <button class="filter"
+                                onclick="filterNotifications('read', this)">
+                            Đã đọc
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- NOTIFICATION 1 -->
+                <div class="notification-item unread" data-status="unread">
+
+                    <div class="notice-icon deadline">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <div class="notice-content">
+
+                        <div class="notice-title">
+                            <h3>Nhắc nhở hạn nộp nhiệm vụ</h3>
+                            <span class="new-label">Mới</span>
+                        </div>
+
+                        <p>
+                            Nhiệm vụ Thiết kế cơ sở dữ liệu sắp đến hạn hoàn thành.
+                            Hãy kiểm tra kế hoạch học tập của bạn.
+                        </p>
+
+                        <span class="notice-time">
+                            <i class="fa-regular fa-clock"></i>
+                            Hôm nay
+                        </span>
+
+                    </div>
+
+                    <div class="notice-actions">
+
+                        <button onclick="markRead(this)" title="Đánh dấu đã đọc">
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+
+                        <button class="delete-btn"
+                                onclick="deleteNotice(this)"
+                                title="Xóa thông báo">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- NOTIFICATION 2 -->
+                <div class="notification-item unread" data-status="unread">
+
+                    <div class="notice-icon schedule">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+
+                    <div class="notice-content">
+
+                        <div class="notice-title">
+                            <h3>Nhắc nhở lịch học</h3>
+                            <span class="new-label">Mới</span>
+                        </div>
+
+                        <p>
+                            Bạn có lịch học Cơ sở dữ liệu vào lúc
+                            07:00 - 09:00 tại phòng A8.21.
+                        </p>
+
+                        <span class="notice-time">
+                            <i class="fa-regular fa-clock"></i>
+                            Hôm nay
+                        </span>
+
+                    </div>
+
+                    <div class="notice-actions">
+
+                        <button onclick="markRead(this)" title="Đánh dấu đã đọc">
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+
+                        <button class="delete-btn"
+                                onclick="deleteNotice(this)"
+                                title="Xóa thông báo">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- NOTIFICATION 3 -->
+                <div class="notification-item read" data-status="read">
+
+                    <div class="notice-icon success">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div class="notice-content">
+
+                        <div class="notice-title">
+                            <h3>Cập nhật tiến độ học tập</h3>
+                        </div>
+
+                        <p>
+                            Chào mừng bạn đến với EduPlan!
+                            Hãy bắt đầu tạo kế hoạch và theo dõi tiến độ học tập.
+                        </p>
+
+                        <span class="notice-time">
+                            <i class="fa-regular fa-clock"></i>
+                            Hôm qua
+                        </span>
+
+                    </div>
+
+                    <div class="notice-actions">
+
+                        <button class="delete-btn"
+                                onclick="deleteNotice(this)"
+                                title="Xóa thông báo">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- EMPTY STATE -->
+                <div class="empty-state" id="emptyState" style="display: none;">
+
+                    <i class="fa-regular fa-bell-slash"></i>
+
+                    <h3>Không có thông báo</h3>
+
+                    <p>Danh sách thông báo hiện đang trống.</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+
+    // Cập nhật số lượng thông báo
+    function updateCounts() {
+
+        const items = document.querySelectorAll(".notification-item");
+
+        let unread = 0;
+        let read = 0;
+
+        items.forEach(item => {
+
+            if (item.dataset.status === "unread") {
+                unread++;
+            } else {
+                read++;
+            }
+
+        });
+
+        document.getElementById("totalCount").textContent = items.length;
+        document.getElementById("unreadCount").textContent = unread;
+        document.getElementById("readCount").textContent = read;
+
+        document.getElementById("bellDot").style.display =
+            unread > 0 ? "block" : "none";
+
+        checkEmpty();
+
+    }
+
+    // Kiểm tra thông báo đang hiển thị
+    function checkEmpty() {
+
+        const items = document.querySelectorAll(".notification-item");
+
+        const visibleItems = [...items].filter(item => {
+            return item.style.display !== "none";
+        });
+
+        document.getElementById("emptyState").style.display =
+            visibleItems.length === 0 ? "block" : "none";
+
+    }
+
+    // Đánh dấu một thông báo đã đọc
+    function markRead(button) {
+
+        const item = button.closest(".notification-item");
+
+        item.dataset.status = "read";
+        item.classList.remove("unread");
+        item.classList.add("read");
+
+        const label = item.querySelector(".new-label");
+
+        if (label) {
+            label.remove();
+        }
+
+        button.remove();
+
+        updateCounts();
+
+    }
+
+    // Đánh dấu tất cả thông báo đã đọc
+    function markAllRead() {
+
+        document.querySelectorAll(".notification-item").forEach(item => {
+
+            item.dataset.status = "read";
+
+            item.classList.remove("unread");
+            item.classList.add("read");
+
+            const label = item.querySelector(".new-label");
+
+            if (label) {
+                label.remove();
+            }
+
+            const checkButton = item.querySelector(
+                ".notice-actions button:not(.delete-btn)"
+            );
+
+            if (checkButton) {
+                checkButton.remove();
+            }
+
+        });
+
+        updateCounts();
+
+    }
+
+    // Xóa thông báo
+    function deleteNotice(button) {
+
+        const item = button.closest(".notification-item");
+
+        if (confirm("Bạn có chắc chắn muốn xóa thông báo này không?")) {
+            item.remove();
+            updateCounts();
+        }
+
+    }
+
+    // Lọc thông báo
+    function filterNotifications(type, button) {
+
+        document.querySelectorAll(".filter").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        document.querySelectorAll(".notification-item").forEach(item => {
+
+            if (type === "all") {
+
+                item.style.display = "flex";
+
+            } else {
+
+                item.style.display =
+                    item.dataset.status === type ? "flex" : "none";
+
+            }
+
+        });
+
+        checkEmpty();
+
+    }
+
+    // Khởi tạo
+    document.addEventListener("DOMContentLoaded", function() {
+        updateCounts();
+    });
+
+</script>
+
+</body>
+</html>

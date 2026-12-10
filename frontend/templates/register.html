@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký - EduPlan</title>
+    <link rel="stylesheet" th:href="@{/css/register.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="register-container">
+
+    <!-- BÊN TRÁI -->
+
+	<section class="register-left">
+
+	    <div class="brand">
+	        <div class="brand-icon">E</div>
+	        <span>EduPlan</span>
+	    </div>
+
+	    <div class="banner-content">
+
+	        <span class="welcome-label">
+	            CHÀO MỪNG BẠN ĐẾN VỚI EDUPLAN
+	        </span>
+
+	        <h1>
+	            Học tập thông minh.<br>
+	            Thành công dễ dàng.
+	        </h1>
+
+	        <p class="description">
+	            Lập kế hoạch học tập, quản lý nhiệm vụ và theo dõi
+	            tiến độ của bạn chỉ trong một nền tảng.
+	        </p>
+
+	        <div class="banner-illustration">
+
+	            <div class="illustration-card card-one">
+	                <span class="mini-icon">📚</span>
+	                <div>
+	                    <strong>Kế hoạch học tập</strong>
+	                    <small>Sắp xếp thời gian hiệu quả</small>
+	                </div>
+	            </div>
+
+	            <div class="illustration-card card-two">
+	                <span class="mini-icon">📈</span>
+	                <div>
+	                    <strong>Tiến độ học tập</strong>
+	                    <small>Luôn theo dõi mục tiêu</small>
+	                </div>
+	            </div>
+
+	            <div class="book-illustration">🎓</div>
+
+	        </div>
+	    </div>
+
+	    <div class="banner-footer">
+	        © 2026 EduPlan. Đồng hành cùng hành trình học tập của bạn.
+	    </div>
+
+	</section>
+
+    <!-- BÊN PHẢI -->
+    <section class="register-right">
+
+        <div class="register-form-container">
+
+            <h2>Tạo tài khoản mới</h2>
+            <p class="form-description">
+                Đăng ký để bắt đầu hành trình học tập của bạn.
+            </p>
+
+            <div class="message error"
+                 th:if="${error}"
+                 th:text="${error}">
+            </div>
+
+            <form th:action="@{/register}" method="post">
+
+                <label>Họ và tên</label>
+                <div class="input-box">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text"
+                           name="fullName"
+                           placeholder="Nguyễn Văn A"
+                           required
+                           maxlength="100">
+                </div>
+
+                <label>Email</label>
+                <div class="input-box">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email"
+                           name="email"
+                           placeholder="name@example.com"
+                           required
+                           maxlength="150">
+                </div>
+
+                <label>Mật khẩu</label>
+                <div class="input-box">
+                    <i class="fa-solid fa-lock password-icon"></i>
+                    <input type="password"
+                           name="password"
+                           id="password"
+                           placeholder="Tối thiểu 8 ký tự"
+                           required
+                           minlength="8">
+                    <i class="fa-regular fa-eye toggle-password"
+                       onclick="togglePassword('password')"></i>
+                </div>
+
+                <label>Xác nhận mật khẩu</label>
+                <div class="input-box">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password"
+                           name="confirmPassword"
+                           id="confirmPassword"
+                           placeholder="Nhập lại mật khẩu"
+                           required
+                           minlength="8">
+                    <i class="fa-regular fa-eye toggle-password"
+                       onclick="togglePassword('confirmPassword')"></i>
+                </div>
+
+                <label class="terms">
+                    <input type="checkbox" name="agreeTerms" required>
+                    <span>
+                        Tôi đồng ý với
+                        <a href="#">Điều khoản sử dụng</a>
+                        và
+                        <a href="#">Chính sách bảo mật</a>
+                    </span>
+                </label>
+
+                <button type="submit" class="register-btn">
+                    Đăng ký ngay
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+            <div class="divider">
+                <span>Hoặc đăng ký với</span>
+            </div>
+
+
+			<div class="social-buttons">
+			    <a href="/oauth2/authorization/google" class="social-btn">
+			        <img src="https://www.google.com/favicon.ico" alt="Google">
+			    </a>
+
+			    <a href="/oauth2/authorization/github" class="social-btn">
+			        <img src="https://github.githubassets.com/favicons/favicon.png" alt="GitHub">
+			    </a>
+			</div>
+
+
+            <div class="login-link">
+                Đã có tài khoản?
+                <a th:href="@{/login}">Đăng nhập ngay</a>
+            </div>
+
+            <div class="bottom-note">
+                Bằng việc đăng ký, bạn đồng ý với các điều khoản sử dụng của EduPlan.
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+    function togglePassword(id) {
+        const input = document.getElementById(id);
+        input.type = input.type === "password" ? "text" : "password";
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,479 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: #f5f3ff;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    color: #29243d;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #ffffff;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(75, 55, 130, 0.12);
+}
+
+/* BÊN TRÁI */
+
+.login-banner {
+    background: linear-gradient(145deg, #8065df, #a18aef);
+    color: white;
+    padding: 42px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-banner::before,
+.login-banner::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.login-banner::before {
+    width: 350px;
+    height: 350px;
+    top: -130px;
+    right: -130px;
+}
+
+.login-banner::after {
+    width: 250px;
+    height: 250px;
+    bottom: -100px;
+    left: -100px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 25px;
+    font-weight: 800;
+    position: relative;
+    z-index: 1;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: white;
+    color: #8065df;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 1;
+    margin-top: 35px;
+}
+
+.welcome-label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    background: rgba(255, 255, 255, 0.17);
+    padding: 9px 13px;
+    border-radius: 20px;
+    margin-bottom: 22px;
+}
+
+.banner-content h1 {
+    font-size: 34px;
+    line-height: 1.45;
+    margin-bottom: 17px;
+}
+
+.banner-content p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #eee9ff;
+    max-width: 390px;
+}
+
+.banner-illustration {
+    height: 190px;
+    margin-top: 25px;
+    position: relative;
+}
+
+.illustration-card {
+    position: absolute;
+    background: white;
+    color: #39304f;
+    border-radius: 13px;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 25px rgba(49, 35, 100, 0.15);
+}
+
+.card-one {
+    top: 15px;
+    left: 5px;
+    transform: rotate(-4deg);
+}
+
+.card-two {
+    top: 95px;
+    right: 0;
+    transform: rotate(3deg);
+}
+
+.mini-icon {
+    width: 38px;
+    height: 38px;
+    background: #f0ebff;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+}
+
+.illustration-card strong,
+.illustration-card small {
+    display: block;
+}
+
+.illustration-card strong {
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.illustration-card small {
+    font-size: 9px;
+    color: #89829b;
+}
+
+.book-illustration {
+    position: absolute;
+    top: 30px;
+    left: 48%;
+    font-size: 65px;
+    filter: drop-shadow(0 8px 8px rgba(50, 30, 100, 0.15));
+}
+
+.banner-footer {
+    font-size: 10px;
+    color: #e8e0ff;
+    position: relative;
+    z-index: 1;
+}
+
+/* BÊN PHẢI */
+
+.login-form-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px;
+}
+
+.form-wrapper {
+    width: 100%;
+    max-width: 370px;
+}
+
+.mobile-brand {
+    display: none;
+}
+
+.form-heading {
+    margin-bottom: 35px;
+}
+
+.form-heading h2 {
+    font-size: 25px;
+    font-weight: 800;
+    color: #302747;
+    margin-bottom: 11px;
+}
+
+.form-heading p {
+    font-size: 12px;
+    color: #938da3;
+    line-height: 1.7;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #39314e;
+}
+
+.input-wrapper {
+    height: 52px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #e8e4f0;
+    border-radius: 11px;
+    padding: 0 14px;
+    transition: 0.25s;
+    background: #fff;
+}
+
+.input-wrapper:focus-within {
+    border-color: #8b70e5;
+    box-shadow: 0 0 0 3px rgba(139, 112, 229, 0.1);
+}
+
+.input-icon {
+    font-size: 16px;
+    margin-right: 11px;
+    color: #9284b5;
+}
+
+.input-wrapper input {
+    flex: 1;
+    width: 100%;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    color: #39314e;
+    background: transparent;
+}
+
+.input-wrapper input::placeholder {
+    color: #b5afc1;
+}
+
+.toggle-password {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 16px;
+    opacity: 0.65;
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 5px 0 27px;
+    font-size: 10px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #777084;
+    cursor: pointer;
+}
+
+.remember-me input {
+    accent-color: #8065df;
+}
+
+.forgot-password {
+    color: #8065df;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.forgot-password:hover,
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+.login-button {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(100deg, #8065df, #9a7fe9);
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 7px 18px rgba(128, 101, 223, 0.23);
+    transition: 0.25s;
+}
+
+.login-button span {
+    margin-left: 8px;
+    font-size: 17px;
+}
+
+.login-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(128, 101, 223, 0.3);
+}
+
+.error-message {
+    color: #e05252;
+    font-size: 11px;
+    margin-top: 12px;
+    min-height: 15px;
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 11px;
+    color: #898397;
+}
+
+.register-link a {
+    color: #8065df;
+    font-weight: 700;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+.form-footer {
+    border-top: 1px solid #f0edf5;
+    margin-top: 35px;
+    padding-top: 20px;
+    text-align: center;
+    color: #aaa4b5;
+    font-size: 9px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    body {
+        padding: 20px;
+    }
+
+    .login-container {
+        max-width: 520px;
+        grid-template-columns: 1fr;
+    }
+
+    .login-banner {
+        display: none;
+    }
+
+    .login-form-section {
+        padding: 45px 30px;
+    }
+
+    .mobile-brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        color: #8065df;
+        font-size: 23px;
+        font-weight: 800;
+        margin-bottom: 35px;
+    }
+
+    .mobile-brand .brand-icon {
+        background: #8065df;
+        color: white;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+
+    .login-container {
+        min-height: auto;
+        border-radius: 18px;
+    }
+
+    .login-form-section {
+        padding: 35px 22px;
+    }
+
+    .form-heading h2 {
+        font-size: 22px;
+    }
+
+    .form-options {
+        font-size: 9px;
+    }
+}
+
+
+/* ĐĂNG NHẬP BẰNG GOOGLE VÀ GITHUB */
+
+.social-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+    color: #aaa4b5;
+    font-size: 10px;
+}
+
+.social-divider::before,
+.social-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #eeeaf4;
+}
+
+.social-login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.social-btn {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: white;
+    text-decoration: none;
+}
+
+.social-btn img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+}
+
+.social-btn:hover {
+    background: #f5f0ff;
+    border-color: #8965df;
+}

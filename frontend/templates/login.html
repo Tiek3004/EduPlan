@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - EduPlan</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="login-container">
+
+    <!-- Bên trái: Giới thiệu -->
+    <div class="login-banner">
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <span>EduPlan</span>
+        </div>
+
+        <div class="banner-content">
+            <span class="welcome-label">CHÀO MỪNG BẠN ĐẾN VỚI EDUPLAN</span>
+            <h1>Học tập thông minh.<br>Thành công dễ dàng.</h1>
+            <p>
+                Lập kế hoạch học tập, quản lý nhiệm vụ và theo dõi
+                tiến độ của bạn chỉ trong một nền tảng.
+            </p>
+
+            <div class="banner-illustration">
+                <div class="illustration-card card-one">
+                    <span class="mini-icon">📚</span>
+                    <div>
+                        <strong>Kế hoạch học tập</strong>
+                        <small>Sắp xếp thời gian hiệu quả</small>
+                    </div>
+                </div>
+
+                <div class="illustration-card card-two">
+                    <span class="mini-icon">📈</span>
+                    <div>
+                        <strong>Tiến độ học tập</strong>
+                        <small>Luôn theo dõi mục tiêu</small>
+                    </div>
+                </div>
+
+                <div class="book-illustration">🎓</div>
+            </div>
+        </div>
+
+        <div class="banner-footer">
+            © 2026 EduPlan. Đồng hành cùng hành trình học tập của bạn.
+        </div>
+    </div>
+
+    <!-- Bên phải: Form đăng nhập -->
+    <div class="login-form-section">
+        <div class="form-wrapper">
+
+            <div class="mobile-brand">
+                <div class="brand-icon">E</div>
+                <span>EduPlan</span>
+            </div>
+
+            <div class="form-heading">
+                <h2>Chào mừng trở lại!</h2>
+                <p>Đăng nhập để tiếp tục hành trình học tập của bạn.</p>
+            </div>
+
+            <form id="loginForm" th:action="@{/login}" method="post">
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">✉</span>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Nhập email của bạn"
+                            autocomplete="email"
+                            required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mật khẩu</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Nhập mật khẩu"
+                            autocomplete="current-password"
+                            required>
+                        <button type="button" class="toggle-password"
+                                id="togglePassword" aria-label="Hiện mật khẩu">
+                            👁
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" name="remember-me">
+                        <span>Ghi nhớ đăng nhập</span>
+                    </label>
+                    <a href="#" class="forgot-password">Quên mật khẩu?</a>
+                </div>
+
+
+				<button type="submit" class="login-button">
+				    Đăng nhập
+				    <span>→</span>
+				</button>
+
+				<p class="error-message" id="errorMessage"></p>
+
+				<div class="social-divider">
+				    <span>Hoặc đăng nhập với</span>
+				</div>
+
+				<div class="social-login">
+				    <a href="/oauth2/authorization/google" class="social-btn">
+				        <img src="https://www.google.com/favicon.ico" alt="Google">
+				    </a>
+
+				    <a href="/oauth2/authorization/github" class="social-btn">
+				        <img src="https://github.githubassets.com/favicons/favicon.png" alt="GitHub">
+				    </a>
+				</div>
+
+                <p class="error-message" id="errorMessage"></p>
+            </form>
+
+            <div class="register-link">
+                Chưa có tài khoản?
+                <a th:href="@{/register}">Đăng ký ngay</a>
+            </div>
+
+            <div class="form-footer">
+                Bằng việc đăng nhập, bạn đồng ý với các điều khoản sử dụng của EduPlan.
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script th:src="@{/js/login.js}"></script>
+</body>
+</html>

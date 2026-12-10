@@ -1,0 +1,36 @@
+# ===== Maven / Java =====
+target/
+*.class
+*.jar
+*.war
+!.mvn/wrapper/maven-wrapper.jar
+
+# ===== Eclipse =====
+.classpath
+.project
+.settings/
+.metadata/
+bin/
+.apt_generated/
+.factorypath
+.springBeans
+*.launch
+
+# ===== IntelliJ / VS Code (nếu có) =====
+.idea/
+*.iml
+.vscode/
+
+# ===== Cấu hình cá nhân & bí mật =====
+application-local.properties
+*.env
+.env
+
+# ===== Hệ điều hành =====
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ===== Log =====
+*.log
+logs/

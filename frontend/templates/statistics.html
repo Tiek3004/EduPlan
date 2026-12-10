@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Thống kê tiến độ | EduPlan</title>
+
+    <link rel="stylesheet" th:href="@{/css/statistics.css}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <span>EduPlan</span>
+        </div>
+
+        <nav class="menu">
+
+            <a th:href="@{/dashboard}">
+                <i class="fa-solid fa-house"></i>
+                <span>Trang chủ</span>
+            </a>
+
+            <a th:href="@{/subjects}">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Quản lý môn học</span>
+            </a>
+
+            <a th:href="@{/plans}">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Quản lý kế hoạch</span>
+            </a>
+
+            <a th:href="@{/tasks}">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Quản lý nhiệm vụ</span>
+            </a>
+
+            <a th:href="@{/schedule}">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Lịch học</span>
+            </a>
+
+            <a th:href="@{/statistics}" class="active">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Thống kê tiến độ</span>
+            </a>
+
+            <a th:href="@{/dashboard#notifications}">
+                <i class="fa-solid fa-bell"></i>
+                <span>Thông báo</span>
+            </a>
+
+            <a th:href="@{/dashboard#documents}">
+                <i class="fa-solid fa-folder-open"></i>
+                <span>Tài liệu học tập</span>
+            </a>
+
+            <a th:href="@{/profile}">
+                <i class="fa-solid fa-user"></i>
+                <span>Thông tin cá nhân</span>
+            </a>
+
+            <a th:href="@{/login}" class="logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Đăng xuất</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <p>
+                Học hôm nay<br>
+                <strong>Thành công ngày mai!</strong>
+            </p>
+            <i class="fa-solid fa-heart heart"></i>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="header">
+
+            <div>
+                <h1>Thống kê tiến độ</h1>
+                <p>Theo dõi tình hình học tập và hoàn thành nhiệm vụ</p>
+            </div>
+
+			<div class="header-actions">
+
+			    <!-- Chuông thông báo -->
+			    <a th:href="@{/dashboard#notifications}"
+			       class="notification-btn"
+			       title="Thông báo">
+
+			        <i class="fa-regular fa-bell"></i>
+
+			        <span class="notification-badge"></span>
+			    </a>
+
+			    <!-- Tài khoản đăng nhập -->
+			    <div class="user-profile">
+
+			        <span class="user-name"
+			              th:text="${session.userName != null ? session.userName : 'Sinh viên'}">
+			            Sinh viên
+			        </span>
+
+			    </div>
+
+			</div>
+
+        </header>
+
+        <!-- FILTER -->
+        <section class="filter-card">
+
+            <form th:action="@{/statistics}" method="get">
+
+                <div class="filter-label">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <label for="period">Lọc theo thời gian</label>
+                </div>
+
+                <select name="period" id="period">
+
+                    <option value="all"
+                            th:selected="${period == 'all'}">
+                        Toàn bộ thời gian
+                    </option>
+
+                    <option value="today"
+                            th:selected="${period == 'today'}">
+                        Hôm nay
+                    </option>
+
+                    <option value="week"
+                            th:selected="${period == 'week'}">
+                        7 ngày qua
+                    </option>
+
+                    <option value="month"
+                            th:selected="${period == 'month'}">
+                        Tháng này
+                    </option>
+
+                </select>
+
+                <button type="submit">
+                    <i class="fa-solid fa-filter"></i>
+                    Áp dụng
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- STATISTICS CARDS -->
+        <section class="stats-grid">
+
+            <div class="stat-card blue">
+                <div class="stat-top">
+                    <div class="stat-title">Tổng nhiệm vụ</div>
+                    <div class="stat-icon blue-icon">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                </div>
+
+                <div class="stat-number" th:text="${total}">0</div>
+                <div class="stat-desc">Tổng nhiệm vụ theo thời gian lọc</div>
+            </div>
+
+            <div class="stat-card orange">
+                <div class="stat-top">
+                    <div class="stat-title">Chưa hoàn thành</div>
+                    <div class="stat-icon orange-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                </div>
+
+                <div class="stat-number" th:text="${pending}">0</div>
+                <div class="stat-desc">Nhiệm vụ cần thực hiện</div>
+            </div>
+
+            <div class="stat-card purple">
+                <div class="stat-top">
+                    <div class="stat-title">Đang thực hiện</div>
+                    <div class="stat-icon purple-icon">
+                        <i class="fa-solid fa-spinner"></i>
+                    </div>
+                </div>
+
+                <div class="stat-number" th:text="${doing}">0</div>
+                <div class="stat-desc">Nhiệm vụ đang tiến hành</div>
+            </div>
+
+            <div class="stat-card green">
+                <div class="stat-top">
+                    <div class="stat-title">Đã hoàn thành</div>
+                    <div class="stat-icon green-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                </div>
+
+                <div class="stat-number" th:text="${completed}">0</div>
+                <div class="stat-desc">Nhiệm vụ đã hoàn tất</div>
+            </div>
+
+        </section>
+
+        <!-- COMPLETION RATE -->
+        <section class="completion-card">
+
+            <div class="completion-info">
+                <div>
+                    <h2>Tỷ lệ hoàn thành</h2>
+                    <p>Phần trăm nhiệm vụ đã hoàn thành</p>
+                </div>
+
+                <div class="completion-percent"
+                     th:text="${total > 0 ? #numbers.formatDecimal(completed * 100.0 / total, 1, 0) + '%' : '0%'}">
+                    0%
+                </div>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill"
+                     th:style="'width:' + ${total > 0 ? completed * 100.0 / total : 0} + '%'">
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CHARTS -->
+        <section class="charts-grid">
+
+            <div class="chart-card">
+
+                <div class="chart-heading">
+                    <div>
+                        <h2>Tiến độ theo trạng thái</h2>
+                        <p>Thống kê số lượng nhiệm vụ theo trạng thái</p>
+                    </div>
+
+                    <i class="fa-solid fa-chart-pie chart-heading-icon"></i>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="statusChart"></canvas>
+                </div>
+
+            </div>
+
+            <div class="chart-card">
+
+                <div class="chart-heading">
+                    <div>
+                        <h2>Nhiệm vụ theo môn học</h2>
+                        <p>So sánh số nhiệm vụ giữa các môn học</p>
+                    </div>
+
+                    <i class="fa-solid fa-chart-column chart-heading-icon"></i>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="subjectChart"></canvas>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script th:inline="javascript">
+
+    const completed = [[${completed}]];
+    const doing = [[${doing}]];
+    const pending = [[${pending}]];
+
+    const subjectStats = [[${subjectStats}]];
+
+    new Chart(document.getElementById('statusChart'), {
+        type: 'doughnut',
+
+        data: {
+            labels: [
+                'Hoàn thành',
+                'Đang thực hiện',
+                'Chưa hoàn thành'
+            ],
+
+            datasets: [{
+                data: [completed, doing, pending],
+
+                backgroundColor: [
+                    '#35b779',
+                    '#7958e8',
+                    '#f5a742'
+                ],
+
+                borderWidth: 0,
+                hoverOffset: 8
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            cutout: '65%',
+
+            plugins: {
+                legend: {
+                    position: 'bottom',
+
+                    labels: {
+                        padding: 20,
+                        usePointStyle: true,
+                        pointStyle: 'circle'
+                    }
+                }
+            }
+        }
+    });
+
+    const subjectLabels = Object.keys(subjectStats);
+    const subjectValues = Object.values(subjectStats);
+
+    new Chart(document.getElementById('subjectChart'), {
+        type: 'bar',
+
+        data: {
+            labels: subjectLabels,
+
+            datasets: [{
+                label: 'Số nhiệm vụ',
+
+                data: subjectValues,
+
+                backgroundColor: '#7958e8',
+                borderRadius: 7,
+                maxBarThickness: 45
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+
+                    ticks: {
+                        stepSize: 1
+                    },
+
+                    grid: {
+                        color: '#f0edf8'
+                    }
+                },
+
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+
+</script>
+
+</body>
+</html>

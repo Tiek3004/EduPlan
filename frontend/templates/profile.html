@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Thông tin cá nhân | EduPlan</title>
+
+    <link rel="stylesheet" th:href="@{/css/profile.css}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <span>EduPlan</span>
+        </div>
+
+        <nav class="menu">
+
+            <a th:href="@{/dashboard}">
+                <i class="fa-solid fa-house"></i>
+                <span>Trang chủ</span>
+            </a>
+
+            <a th:href="@{/subjects}">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Quản lý môn học</span>
+            </a>
+
+            <a th:href="@{/plans}">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Quản lý kế hoạch</span>
+            </a>
+
+            <a th:href="@{/tasks}">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Quản lý nhiệm vụ</span>
+            </a>
+
+            <a th:href="@{/schedule}">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Lịch học</span>
+            </a>
+
+            <a th:href="@{/statistics}">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Thống kê tiến độ</span>
+            </a>
+
+            <a th:href="@{/notifications}">
+                <i class="fa-solid fa-bell"></i>
+                <span>Thông báo</span>
+            </a>
+
+            <a th:href="@{/dashboard#documents}">
+                <i class="fa-solid fa-folder-open"></i>
+                <span>Tài liệu học tập</span>
+            </a>
+
+            <a th:href="@{/profile}" class="active">
+                <i class="fa-solid fa-user"></i>
+                <span>Thông tin cá nhân</span>
+            </a>
+
+            <a th:href="@{/login}" class="logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Đăng xuất</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <i class="fa-solid fa-graduation-cap"></i>
+
+            <p>
+                Học hôm nay<br>
+                <strong>Thành công ngày mai!</strong>
+            </p>
+
+            <i class="fa-solid fa-heart heart"></i>
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-user">
+
+                <a th:href="@{/notifications}"
+                   class="notification-icon"
+                   title="Thông báo">
+                    <i class="fa-regular fa-bell"></i>
+                </a>
+
+                <span class="user-name" th:text="${session.userName}">
+                    Tên người dùng
+                </span>
+
+            </div>
+
+        </header>
+
+        <div class="page-content">
+
+            <!-- PAGE TITLE -->
+            <div class="page-header">
+                <h1>Thông tin cá nhân</h1>
+                <p>Quản lý thông tin tài khoản và bảo mật của bạn</p>
+            </div>
+
+            <!-- MESSAGE -->
+            <div class="message success"
+                 th:if="${success}"
+                 th:text="${success}">
+            </div>
+
+            <div class="message error"
+                 th:if="${error}"
+                 th:text="${error}">
+            </div>
+
+            <!-- PROFILE CARD -->
+            <section class="profile-card" th:if="${account != null}">
+
+                <!-- PROFILE BANNER -->
+                <div class="profile-banner">
+
+                    <div class="profile-intro">
+
+                        <h2 th:text="${account.fullName}">
+                            Người dùng
+                        </h2>
+
+                        <p>
+                            <i class="fa-solid fa-envelope"></i>
+
+                            <span th:text="${account.email}">
+                                email@example.com
+                            </span>
+                        </p>
+
+                        <span class="account-badge">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            Tài khoản EduPlan
+                        </span>
+
+                    </div>
+
+                    <div class="banner-decoration">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                </div>
+
+                <!-- UPDATE INFORMATION -->
+                <section class="form-section">
+
+                    <div class="section-title">
+
+                        <div class="section-icon">
+                            <i class="fa-solid fa-user-pen"></i>
+                        </div>
+
+                        <div>
+                            <h3>Cập nhật thông tin</h3>
+                            <p>Chỉnh sửa thông tin cá nhân của bạn</p>
+                        </div>
+
+                    </div>
+
+                    <form th:action="@{/profile/update}" method="post">
+
+                        <div class="form-grid">
+
+                            <!-- FULL NAME -->
+                            <div class="form-group">
+
+                                <label for="fullName">Họ và tên</label>
+
+                                <div class="input-box">
+
+                                    <i class="fa-solid fa-user"></i>
+
+                                    <input type="text"
+                                           id="fullName"
+                                           name="fullName"
+                                           th:value="${account.fullName}"
+                                           required
+                                           maxlength="100"
+                                           placeholder="Nhập họ và tên">
+
+                                </div>
+
+                            </div>
+
+                            <!-- EMAIL -->
+                            <div class="form-group">
+
+                                <label for="email">Email</label>
+
+                                <div class="input-box">
+
+                                    <i class="fa-solid fa-envelope"></i>
+
+                                    <input type="email"
+                                           id="email"
+                                           name="email"
+                                           th:value="${account.email}"
+                                           required
+                                           maxlength="150"
+                                           placeholder="Nhập email">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="primary-btn">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            Lưu thay đổi
+                        </button>
+
+                    </form>
+
+                </section>
+
+                <div class="section-divider"></div>
+
+                <!-- CHANGE PASSWORD -->
+                <section class="form-section">
+
+                    <div class="section-title">
+
+                        <div class="section-icon">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+
+                        <div>
+                            <h3>Đổi mật khẩu</h3>
+                            <p>Cập nhật mật khẩu để bảo vệ tài khoản của bạn</p>
+                        </div>
+
+                    </div>
+
+                    <form th:action="@{/profile/change-password}" method="post">
+
+                        <!-- OLD PASSWORD -->
+                        <div class="form-group">
+
+                            <label for="oldPassword">Mật khẩu hiện tại</label>
+
+                            <div class="input-box">
+
+                                <i class="fa-solid fa-lock"></i>
+
+                                <input type="password"
+                                       id="oldPassword"
+                                       name="oldPassword"
+                                       required
+                                       placeholder="Nhập mật khẩu hiện tại">
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-grid">
+
+                            <!-- NEW PASSWORD -->
+                            <div class="form-group">
+
+                                <label for="newPassword">Mật khẩu mới</label>
+
+                                <div class="input-box">
+
+                                    <i class="fa-solid fa-key"></i>
+
+                                    <input type="password"
+                                           id="newPassword"
+                                           name="newPassword"
+                                           required
+                                           minlength="6"
+                                           placeholder="Ít nhất 6 ký tự">
+
+                                </div>
+
+                            </div>
+
+                            <!-- CONFIRM PASSWORD -->
+                            <div class="form-group">
+
+                                <label for="confirmPassword">
+                                    Xác nhận mật khẩu mới
+                                </label>
+
+                                <div class="input-box">
+
+                                    <i class="fa-solid fa-key"></i>
+
+                                    <input type="password"
+                                           id="confirmPassword"
+                                           name="confirmPassword"
+                                           required
+                                           minlength="6"
+                                           placeholder="Nhập lại mật khẩu mới">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="password-btn">
+                            <i class="fa-solid fa-rotate"></i>
+                            Đổi mật khẩu
+                        </button>
+
+                    </form>
+
+                </section>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="page-footer">
+                EduPlan - Đồng hành cùng hành trình học tập của bạn
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

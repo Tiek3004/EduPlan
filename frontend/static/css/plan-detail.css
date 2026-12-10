@@ -1,0 +1,623 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: #f7f6fc;
+    color: #29243b;
+}
+
+/* BỐ CỤC TOÀN TRANG */
+.dashboard {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 215px;
+    min-width: 215px;
+    min-height: 100vh;
+    flex-shrink: 0;
+}
+
+/* NỘI DUNG BÊN PHẢI */
+.main {
+    flex: 1;
+    min-width: 0;
+    width: calc(100% - 215px);
+    padding: 35px 40px;
+    overflow-x: hidden;
+}
+
+/* thanh menu dieu huong be trai */
+
+.sidebar {
+    width: 215px;
+    background: linear-gradient(160deg, #7855e7, #6944df, #8059e8);
+    color: white;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 45px;
+    padding-left: 12px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: white;
+    color: #7048df;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px;
+    border-radius: 14px;
+    color: rgba(255,255,255,.88);
+    font-size: 13px;
+    transition: .2s;
+	text-decoration: none;
+}
+
+.menu a i {
+    width: 20px;
+    font-size: 17px;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: rgba(255,255,255,.2);
+    color: white;
+    box-shadow: 0 5px 15px rgba(50,20,120,.15);
+}
+
+.sidebar-footer {
+    text-align: center;
+    margin-top: auto;
+    padding-top: 35px;
+    color: rgba(255,255,255,.85);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.sidebar-footer > i:first-child {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.heart {
+    color: #e4cfff;
+    margin-top: 15px;
+    font-size: 20px;
+}
+
+/* ================= MAIN ================= */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 35px 40px;
+    overflow-x: hidden;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.back-link {
+    display: inline-block;
+    color: #8068c9;
+    text-decoration: none;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.page-header h1 {
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.page-header p {
+    color: #928da3;
+    font-size: 13px;
+}
+
+.add-button {
+    border: none;
+    background: #704bd3;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.add-button:hover,
+.save-button:hover {
+    background: #5936bd;
+}
+
+/* ================= PLAN CARD ================= */
+
+.plan-card,
+.progress-card,
+.task-card {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 22px;
+    border: 1px solid #eeeaf5;
+}
+
+.plan-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.section-label {
+    color: #9278dd;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.plan-heading h2 {
+    font-size: 22px;
+    margin: 10px 0;
+}
+
+.plan-heading p {
+    color: #8e899f;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.status {
+    background: #eee9ff;
+    color: #704bd3;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.plan-info {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+    padding-top: 22px;
+    border-top: 1px solid #f0edf5;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.info-item > i {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f3efff;
+    color: #7958d5;
+    border-radius: 11px;
+}
+
+.info-item div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.info-item small {
+    color: #9993a8;
+    font-size: 11px;
+}
+
+.info-item strong {
+    font-size: 13px;
+}
+
+/* ================= PROGRESS ================= */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-heading h3 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.section-heading p {
+    color: #9993a8;
+    font-size: 12px;
+}
+
+.progress-number {
+    color: #704bd3;
+    font-size: 24px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 10px;
+    background: #eeeaf7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #9b7bea, #704bd3);
+    border-radius: 20px;
+}
+
+.progress-description {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 13px;
+    color: #9993a8;
+    font-size: 11px;
+}
+
+.progress-description strong {
+    color: #504866;
+}
+
+/* ================= TASK LIST ================= */
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #f0edf5;
+}
+
+.task-item:last-child {
+    border-bottom: none;
+}
+
+.task-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff4e8;
+    color: #e8a14a;
+    border-radius: 12px;
+}
+
+.task-icon.completed {
+    background: #e8f8ef;
+    color: #35a66b;
+}
+
+.task-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-content h4 {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.task-content p {
+    color: #9993a8;
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.task-content small {
+    color: #aaa4b8;
+    font-size: 10px;
+}
+
+.task-action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.task-status {
+    font-size: 10px;
+    color: #d58c38;
+    white-space: nowrap;
+}
+
+.task-status.done {
+    color: #35a66b;
+}
+
+.complete-button {
+    border: 1px solid #ded5f8;
+    background: white;
+    color: #704bd3;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.complete-button:hover {
+    background: #f3efff;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 15px;
+    color: #9993a8;
+}
+
+.empty-state i {
+    font-size: 35px;
+    color: #a18bdd;
+    margin-bottom: 15px;
+}
+
+.empty-state h4 {
+    color: #504866;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    font-size: 12px;
+}
+
+/* ================= MODAL ================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(32, 24, 54, 0.4);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 480px;
+    padding: 28px;
+    border-radius: 18px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.modal-header h3 {
+    font-size: 19px;
+}
+
+.close-button {
+    border: none;
+    background: transparent;
+    font-size: 20px;
+    color: #817b91;
+    cursor: pointer;
+}
+
+.modal-content form {
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-content label {
+    font-size: 12px;
+    font-weight: 600;
+    margin: 13px 0 8px;
+}
+
+.modal-content input,
+.modal-content textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e7e2ef;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus {
+    border-color: #8060d5;
+}
+
+.modal-content textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.cancel-button,
+.save-button {
+    padding: 11px 18px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.cancel-button {
+    background: white;
+    border: 1px solid #e7e2ef;
+    color: #77718b;
+}
+
+.save-button {
+    background: #704bd3;
+    border: none;
+    color: white;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+    .main {
+        padding: 25px 20px;
+    }
+
+    .plan-info {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .task-item {
+        flex-wrap: wrap;
+    }
+
+    .task-action {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+    }
+
+    .main {
+        width: 100%;
+        padding: 20px 15px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .plan-heading {
+        flex-direction: column;
+    }
+
+    .plan-info {
+        grid-template-columns: 1fr;
+    }
+
+    .progress-description {
+        flex-direction: column;
+    }
+}
+
+/* CAP NHAT TIEN DO */
+.update-progress-form {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #dedee7;
+}
+
+.update-progress-form label {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #30264a;
+}
+
+.progress-input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.progress-input-group input {
+    width: 90px;
+    padding: 10px;
+    border: 1px solid #dedee7;
+    border-radius: 8px;
+    outline: none;
+}
+
+.update-progress-button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #6655f6;
+    color: white;
+    cursor: pointer;
+}
+
+.update-progress-button:hover {
+    background: #5543e8;
+}

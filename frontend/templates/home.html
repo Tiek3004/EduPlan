@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Trang chủ | EduPlan</title>
+
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <span>EduPlan</span>
+        </div>
+
+        <nav class="menu">
+
+            <a class="active" th:href="@{/dashboard}">
+                <i class="fa-solid fa-house"></i>
+                <span>Trang chủ</span>
+            </a>
+
+            <a th:href="@{/subjects}">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Quản lý môn học</span>
+            </a>
+
+            <a th:href="@{/plans}">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Quản lý kế hoạch</span>
+            </a>
+
+            <a th:href="@{/tasks}">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Quản lý nhiệm vụ</span>
+            </a>
+
+            <a th:href="@{/schedule}">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Lịch học</span>
+            </a>
+
+            <a th:href="@{/statistics}">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Thống kê tiến độ</span>
+            </a>
+
+            <a th:href="@{/notifications}">
+                <i class="fa-solid fa-bell"></i>
+                <span>Thông báo</span>
+            </a>
+
+            <a th:href="@{/documents}">
+                <i class="fa-solid fa-folder-open"></i>
+                <span>Tài liệu học tập</span>
+            </a>
+
+            <a th:href="@{/profile}">
+                <i class="fa-solid fa-user"></i>
+                <span>Thông tin cá nhân</span>
+            </a>
+
+            <a th:href="@{/login}" class="logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Đăng xuất</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <i class="fa-solid fa-graduation-cap"></i>
+
+            <p>
+                Học hôm nay<br>
+                <strong>Thành công ngày mai!</strong>
+            </p>
+
+            <i class="fa-solid fa-heart heart"></i>
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <form class="search-box" th:action="@{/tasks}" method="get">
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="text"
+                       name="keyword"
+                       placeholder="Tìm kiếm nhiệm vụ...">
+            </form>
+
+            <div class="user-info">
+
+                <!-- CHUÔNG THÔNG BÁO -->
+                <a th:href="@{/notifications}" class="notification-link">
+                    <i class="fa-regular fa-bell notification"></i>
+                </a>
+
+                <!-- TÊN NGƯỜI DÙNG -->
+                <span class="user-name" th:text="${session.userName}">
+                    Sinh viên
+                </span>
+
+            </div>
+
+        </header>
+
+        <!-- WELCOME -->
+        <section class="welcome-card">
+
+            <div class="welcome-text">
+
+                <p class="welcome-label">
+                    👋 Xin chào,
+                    <span th:text="${session.userName}">Sinh viên</span>!
+                </p>
+
+                <h1>
+                    Học tập thông minh.<br>
+                    <span>Thành công dễ dàng.</span>
+                </h1>
+
+                <p class="welcome-description">
+                    Cùng EduPlan xây dựng kế hoạch học tập và đạt được mục tiêu của bạn nhé!
+                </p>
+
+                <a th:href="@{/plans}" class="start-btn">
+                    <i class="fa-solid fa-play"></i>
+                    Bắt đầu học ngay →
+                </a>
+
+            </div>
+
+            <div class="welcome-art">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <i class="fa-solid fa-book-open"></i>
+                <i class="fa-solid fa-lightbulb"></i>
+            </div>
+
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <a th:href="@{/subjects}" class="stat-card">
+
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+
+                <div>
+                    <h2 th:text="${subjectCount}">0</h2>
+                    <p>Môn học</p>
+                </div>
+
+            </a>
+
+            <a th:href="@{/tasks}" class="stat-card">
+
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+
+                <div>
+                    <h2 th:text="${taskCount}">0</h2>
+                    <p>Nhiệm vụ đang chờ</p>
+                </div>
+
+            </a>
+
+            <a th:href="@{/statistics}" class="stat-card">
+
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-chart-column"></i>
+                </div>
+
+                <div>
+                    <h2 th:text="${progress + '%'}">0%</h2>
+                    <p>Tiến độ học tập</p>
+                </div>
+
+            </a>
+
+            <a th:href="@{/statistics}" class="stat-card">
+
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+
+                <div>
+                    <h2>Tiến độ</h2>
+                    <p>Thống kê học tập</p>
+                </div>
+
+            </a>
+
+        </section>
+
+        <!-- CONTENT GRID -->
+        <section class="content-grid">
+
+            <!-- PROGRESS -->
+            <div class="panel progress-panel">
+
+                <div class="panel-heading">
+
+                    <h3>
+                        <i class="fa-solid fa-chart-line"></i>
+                        Tiến độ học tập
+                    </h3>
+
+                    <a th:href="@{/statistics}" class="week-label">
+                        Xem chi tiết
+                    </a>
+
+                </div>
+
+                <div class="progress-content">
+
+                    <!-- VÒNG TRÒN TIẾN ĐỘ -->
+                    <div class="progress-circle"
+                         th:style="'background:conic-gradient(#7952c8 ' + ${progress} + '%, #e7ddfa ' + ${progress} + '%)'">
+
+                        <div class="circle-inner">
+
+                            <strong th:text="${progress + '%'}">
+                                0%
+                            </strong>
+
+                            <span>Hoàn thành</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- UPCOMING TASKS -->
+            <div class="panel tasks-panel">
+
+                <div class="panel-heading">
+
+                    <h3>
+                        <i class="fa-solid fa-bell"></i>
+                        Nhiệm vụ học tập
+                    </h3>
+
+                    <a th:href="@{/tasks}">
+                        Xem tất cả →
+                    </a>
+
+                </div>
+
+                <div class="task-item" th:each="task : ${upcomingTasks}">
+
+                    <div class="task-icon blue">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+
+                    <div class="task-detail">
+
+                        <h4 th:text="${task.taskName}">
+                            Tên nhiệm vụ
+                        </h4>
+
+                        <p>
+                            Môn học:
+                            <span th:text="${task.subjectName}">Môn học</span>
+                        </p>
+
+                        <p>
+                            Hạn:
+                            <span th:text="${task.deadline}">Deadline</span>
+                        </p>
+
+                    </div>
+
+                    <span class="deadline blue-text"
+                          th:text="${task.status}">
+                        Trạng thái
+                    </span>
+
+                </div>
+
+                <div class="empty-message"
+                     th:if="${upcomingTasks == null or upcomingTasks.isEmpty()}">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <p>Chưa có nhiệm vụ nào.</p>
+
+                    <a th:href="@{/tasks}">
+                        Thêm nhiệm vụ →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- TODAY SCHEDULE -->
+            <div class="panel schedule-panel" id="schedule">
+
+                <div class="panel-heading">
+
+                    <h3>
+                        <i class="fa-solid fa-calendar-days"></i>
+                        Lịch học hôm nay
+                    </h3>
+
+                    <a th:href="@{/schedule}">
+                        Xem lịch tuần →
+                    </a>
+
+                </div>
+
+                <!-- CÓ LỊCH HÔM NAY -->
+                <div th:if="${todaySchedules != null and !todaySchedules.isEmpty()}">
+
+                    <div class="schedule-item"
+                         th:each="schedule : ${todaySchedules}">
+
+                        <div class="schedule-icon">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+
+                        <div class="schedule-detail">
+
+                            <h4 th:text="${schedule.subjectName}">
+                                Tên học phần
+                            </h4>
+
+                            <p>
+                                <i class="fa-regular fa-clock"></i>
+
+                                <span th:text="${#temporals.format(schedule.startTime, 'HH:mm')}">
+                                    07:00
+                                </span>
+
+                                -
+
+                                <span th:text="${#temporals.format(schedule.endTime, 'HH:mm')}">
+                                    09:00
+                                </span>
+                            </p>
+
+                            <p>
+                                <i class="fa-solid fa-location-dot"></i>
+
+                                <span th:text="${schedule.room}">
+                                    A8.21
+                                </span>
+                            </p>
+
+                        </div>
+
+                        <span class="schedule-session"
+                              th:text="${schedule.startTime.hour < 12 ? 'Sáng' : 'Chiều'}">
+                            Sáng
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- KHÔNG CÓ LỊCH -->
+                <div class="schedule-empty"
+                     th:if="${todaySchedules == null or todaySchedules.isEmpty()}">
+
+                    <i class="fa-regular fa-calendar-check"></i>
+
+                    <p>Hôm nay không có lịch học.</p>
+
+                </div>
+
+            </div>
+
+            <!-- DOCUMENTS -->
+            <div class="panel resource-panel" id="documents">
+
+                <div class="panel-heading">
+
+                    <h3>
+                        <i class="fa-solid fa-folder-open"></i>
+                        Tài liệu học tập
+                    </h3>
+
+                    <a th:href="@{/documents}">
+                        Xem tất cả →
+                    </a>
+
+                </div>
+
+                <div class="resource-item"
+                     th:each="doc : ${recentDocuments}">
+
+                    <i class="fa-solid fa-file-pdf resource-pdf"></i>
+
+                    <div>
+
+                        <h4 th:text="${doc.title}">
+                            Tên tài liệu
+                        </h4>
+
+                        <p th:text="${doc.subjectName}">
+                            Môn học
+                        </p>
+
+                        <p th:text="${doc.documentType}">
+                            Loại tài liệu
+                        </p>
+
+                    </div>
+
+                    <a th:href="@{/documents/download/{id}(id=${doc.id})}"
+                       class="download-icon"
+                       title="Tải tài liệu">
+
+                        <i class="fa-solid fa-download"></i>
+
+                    </a>
+
+                </div>
+
+                <div class="empty-message"
+                     th:if="${recentDocuments == null or recentDocuments.isEmpty()}">
+
+                    <i class="fa-solid fa-folder-open"></i>
+
+                    <p>Chưa có tài liệu học tập.</p>
+
+                    <a th:href="@{/documents}">
+                        Thêm tài liệu →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- NOTIFICATIONS -->
+            <div class="panel notification-panel" id="notifications">
+
+                <div class="panel-heading">
+
+                    <h3>
+                        <i class="fa-solid fa-bell"></i>
+                        Thông báo
+                    </h3>
+
+                    <a th:href="@{/notifications}">
+                        Xem tất cả →
+                    </a>
+
+                </div>
+
+                <div class="notice-item">
+
+                    <span class="notice-dot"></span>
+
+                    <div>
+                        <h4>Nhắc nhở kế hoạch học tập</h4>
+                        <p>Kiểm tra các nhiệm vụ và thời hạn hoàn thành.</p>
+                    </div>
+
+                </div>
+
+                <div class="notice-item">
+
+                    <span class="notice-dot notice-dot-alt"></span>
+
+                    <div>
+                        <h4>Cập nhật tài liệu</h4>
+                        <p>Quản lý và xem lại tài liệu học tập của bạn.</p>
+                    </div>
+
+                </div>
+
+                <a th:href="@{/notifications}" class="view-link">
+                    Xem thông báo →
+                </a>
+
+            </div>
+
+            <!-- MOTIVATION -->
+            <div class="quote-panel">
+
+                <i class="fa-solid fa-trophy"></i>
+
+                <div>
+
+                    <h3>
+                        “Kiến thức là chìa khóa mở ra cánh cửa tương lai.”
+                    </h3>
+
+                    <p>— EduPlan</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

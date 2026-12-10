@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài liệu học tập | EduPlan</title>
+
+    <link rel="stylesheet" href="/css/documents.css">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>EduPlan</span>
+        </div>
+
+        <p class="menu-title">MENU CHÍNH</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="/dashboard">
+                <i class="fa-solid fa-house"></i>
+                <span>Trang chủ</span>
+            </a>
+
+            <a href="/subjects">
+                <i class="fa-solid fa-book"></i>
+                <span>Quản lý môn học</span>
+            </a>
+
+            <a href="/plans">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Quản lý kế hoạch</span>
+            </a>
+
+            <a href="/tasks">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Quản lý nhiệm vụ</span>
+            </a>
+
+            <a href="/schedule">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Lịch học</span>
+            </a>
+
+            <a href="/statistics">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Thống kê tiến độ</span>
+            </a>
+
+            <a href="/notifications">
+                <i class="fa-solid fa-bell"></i>
+                <span>Thông báo</span>
+            </a>
+
+            <a href="/documents" class="active">
+                <i class="fa-solid fa-folder"></i>
+                <span>Tài liệu học tập</span>
+            </a>
+
+            <a href="/profile">
+                <i class="fa-solid fa-user"></i>
+                <span>Thông tin cá nhân</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="/login">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Đăng xuất</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-user">
+
+                <a href="/notifications" class="notification-icon">
+                    <i class="fa-solid fa-bell"></i>
+                </a>
+
+                <span class="user-name"
+                      th:text="${session.userName}">Sinh viên</span>
+
+            </div>
+        </header>
+
+        <section class="content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Tài liệu học tập</h1>
+                    <p>Lưu trữ và quản lý tài liệu học tập cá nhân của bạn</p>
+                </div>
+
+                <button class="add-btn" onclick="openModal()">
+                    <i class="fa-solid fa-plus"></i>
+                    Thêm tài liệu
+                </button>
+            </div>
+
+            <!-- THÔNG BÁO -->
+            <div class="message success" th:if="${param.success}">
+                <i class="fa-solid fa-circle-check"></i>
+                Thêm tài liệu thành công!
+            </div>
+
+            <div class="message success" th:if="${param.deleted}">
+                <i class="fa-solid fa-circle-check"></i>
+                Đã xóa tài liệu!
+            </div>
+
+            <div class="message error" th:if="${param.error == 'title'}">
+                Vui lòng nhập tên tài liệu!
+            </div>
+
+            <div class="message error" th:if="${param.error == 'file'}">
+                Vui lòng chọn file hợp lệ!
+            </div>
+
+            <div class="message error" th:if="${param.error == 'type'}">
+                Định dạng file không được hỗ trợ!
+            </div>
+
+            <div class="message error" th:if="${param.error == 'size'}">
+                File vượt quá dung lượng 10MB!
+            </div>
+
+            <div class="message error" th:if="${param.error == 'upload'}">
+                Upload thất bại. Vui lòng thử lại!
+            </div>
+
+            <!-- SEARCH -->
+            <div class="search-panel">
+
+                <form action="/documents" method="get" class="search-form">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="text"
+                           name="keyword"
+                           th:value="${keyword}"
+                           placeholder="Tìm kiếm tài liệu hoặc môn học...">
+
+                    <button type="submit">Tìm kiếm</button>
+                </form>
+
+            </div>
+
+            <!-- DOCUMENT LIST -->
+            <div class="document-panel">
+
+                <div class="panel-header">
+                    <h2>Danh sách tài liệu</h2>
+
+                    <span class="document-count">
+                        <span th:text="${documents.size()}">0</span> tài liệu
+                    </span>
+                </div>
+
+                <div class="document-grid">
+
+                    <div class="document-card"
+                         th:each="doc : ${documents}">
+
+                        <div class="file-icon"
+                             th:classappend="${#strings.toLowerCase(doc.originalFileName).endsWith('.pdf')} ? ' pdf' :
+                             (${#strings.toLowerCase(doc.originalFileName).endsWith('.doc') or #strings.toLowerCase(doc.originalFileName).endsWith('.docx')} ? ' word' :
+                             (${#strings.toLowerCase(doc.originalFileName).endsWith('.ppt') or #strings.toLowerCase(doc.originalFileName).endsWith('.pptx')} ? ' ppt' : ' other'))">
+
+                            <i class="fa-solid fa-file-pdf"
+                               th:if="${#strings.toLowerCase(doc.originalFileName).endsWith('.pdf')}"></i>
+
+                            <i class="fa-solid fa-file-word"
+                               th:if="${#strings.toLowerCase(doc.originalFileName).endsWith('.doc') or #strings.toLowerCase(doc.originalFileName).endsWith('.docx')}"></i>
+
+                            <i class="fa-solid fa-file-powerpoint"
+                               th:if="${#strings.toLowerCase(doc.originalFileName).endsWith('.ppt') or #strings.toLowerCase(doc.originalFileName).endsWith('.pptx')}"></i>
+
+                            <i class="fa-solid fa-file"
+                               th:if="${!#strings.toLowerCase(doc.originalFileName).endsWith('.pdf') and !#strings.toLowerCase(doc.originalFileName).endsWith('.doc') and !#strings.toLowerCase(doc.originalFileName).endsWith('.docx') and !#strings.toLowerCase(doc.originalFileName).endsWith('.ppt') and !#strings.toLowerCase(doc.originalFileName).endsWith('.pptx')}"></i>
+                        </div>
+
+                        <div class="document-info">
+
+                            <h3 th:text="${doc.title}">Tên tài liệu</h3>
+
+                            <p class="subject">
+                                <i class="fa-solid fa-book"></i>
+                                <span th:text="${doc.subjectName}">Môn học</span>
+                            </p>
+
+                            <span class="type-tag"
+                                  th:text="${doc.documentType}">Bài giảng</span>
+
+                            <p class="description"
+                               th:text="${doc.description}">Mô tả tài liệu</p>
+
+                            <p class="file-name"
+                               th:text="${doc.originalFileName}">file.pdf</p>
+
+                        </div>
+
+                        <div class="document-actions">
+
+                            <a th:href="@{/documents/download/{id}(id=${doc.id})}"
+                               class="download-btn">
+                                <i class="fa-solid fa-download"></i>
+                                Tải xuống
+                            </a>
+
+                            <form th:action="@{/documents/delete/{id}(id=${doc.id})}"
+                                  method="post"
+                                  onsubmit="return confirm('Bạn có chắc muốn xóa tài liệu này?')">
+
+                                <button type="submit" class="delete-btn">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="empty-state" th:if="${documents.isEmpty()}">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <h3>Chưa có tài liệu nào</h3>
+                    <p>Hãy thêm tài liệu học tập đầu tiên của bạn.</p>
+                    <button class="add-btn" onclick="openModal()">
+                        <i class="fa-solid fa-plus"></i>
+                        Thêm tài liệu
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- MODAL THÊM TÀI LIỆU -->
+<div class="modal-overlay" id="documentModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <h2>Thêm tài liệu</h2>
+                <p>Điền thông tin tài liệu học tập</p>
+            </div>
+
+            <button class="close-btn" onclick="closeModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form action="/documents/save"
+              method="post"
+              enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label>Tên tài liệu <span>*</span></label>
+
+                <input type="text"
+                       name="title"
+                       placeholder="Nhập tên tài liệu"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Môn học <span>*</span></label>
+
+                <input type="text"
+                       name="subjectName"
+                       placeholder="Ví dụ: Cơ sở dữ liệu"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Loại tài liệu</label>
+
+                <select name="documentType" required>
+                    <option value="Bài giảng">Bài giảng</option>
+                    <option value="Bài tập">Bài tập</option>
+                    <option value="Đề thi">Đề thi</option>
+                    <option value="Tài liệu tham khảo">Tài liệu tham khảo</option>
+                    <option value="Khác">Khác</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Mô tả</label>
+
+                <textarea name="description"
+                          rows="3"
+                          placeholder="Nhập mô tả tài liệu..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Chọn file <span>*</span></label>
+
+                <input type="file"
+                       name="file"
+                       accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.jpg,.jpeg,.png"
+                       required>
+
+                <small>Hỗ trợ PDF, Word, PowerPoint, TXT, JPG, PNG. Tối đa 10MB.</small>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" onclick="closeModal()">
+                    Hủy
+                </button>
+
+                <button type="submit" class="save-btn">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Lưu tài liệu
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    function openModal() {
+        document.getElementById("documentModal").style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("documentModal").style.display = "none";
+    }
+
+    document.getElementById("documentModal").addEventListener("click", function(e) {
+        if (e.target === this) {
+            closeModal();
+        }
+    });
+</script>
+
+</body>
+</html>

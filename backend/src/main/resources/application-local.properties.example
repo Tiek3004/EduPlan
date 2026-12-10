@@ -1,0 +1,3 @@
+# Copy file nay thanh application-local.properties (cung thu muc) roi sua mat khau MySQL cua ban.
+# application-local.properties da nam trong .gitignore, se KHONG bi day len GitHub.
+spring.datasource.password=MAT_KHAU_MYSQL_CUA_BAN

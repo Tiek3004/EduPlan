@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduPlan - Quản lý kế hoạch</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/plans.css}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <span>EduPlan</span>
+        </div>
+
+        <nav class="menu">
+
+            <a th:href="@{/dashboard}">
+                <i class="fa-solid fa-house"></i>
+                <span>Trang chủ</span>
+            </a>
+
+            <a th:href="@{/subjects}">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Quản lý môn học</span>
+            </a>
+
+            <a class="active" th:href="@{/plans}">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Quản lý kế hoạch</span>
+            </a>
+
+            <a th:href="@{/tasks}">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Quản lý nhiệm vụ</span>
+            </a>
+
+            <a th:href="@{/schedule}">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Lịch học</span>
+            </a>
+
+            <a th:href="@{/statistics}">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Thống kê tiến độ</span>
+            </a>
+
+            <a th:href="@{/dashboard#notifications}">
+                <i class="fa-solid fa-bell"></i>
+                <span>Thông báo</span>
+            </a>
+
+            <a th:href="@{/dashboard#documents}">
+                <i class="fa-solid fa-folder-open"></i>
+                <span>Tài liệu học tập</span>
+            </a>
+
+            <a th:href="@{/profile}">
+                <i class="fa-solid fa-user"></i>
+                <span>Thông tin cá nhân</span>
+            </a>
+
+            <a th:href="@{/login}" class="logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Đăng xuất</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <p>
+                Học hôm nay<br>
+                <strong>Thành công ngày mai!</strong>
+            </p>
+            <i class="fa-solid fa-heart heart"></i>
+        </div>
+
+    </aside>
+	<!-- MAIN -->
+	    <main class="main-content">
+
+	        <header class="topbar">
+	            <div>
+	                <h2>Quản lý kế hoạch học tập</h2>
+	                <p>Theo dõi và quản lý các mục tiêu học tập của bạn.</p>
+	            </div>
+
+				<div class="user-info">
+							    <i class="fa-regular fa-bell notification"></i>
+							    <span th:text="${session.userName}">Tên người dùng</span>
+							</div>
+	        </header>
+
+	        <!-- THỐNG KÊ -->
+	        <section class="statistics">
+
+	            <div class="stat-card">
+	                <div class="stat-icon purple">
+	                    <i class="fa-solid fa-folder"></i>
+	                </div>
+	                <div>
+	                    <p>Tổng kế hoạch</p>
+	                    <h3 th:text="${#lists.size(plans)}">0</h3>
+	                </div>
+	            </div>
+
+	            <div class="stat-card">
+	                <div class="stat-icon blue">
+	                    <i class="fa-solid fa-spinner"></i>
+	                </div>
+	                <div>
+	                    <p>Đang thực hiện</p>
+	                    <h3 th:text="${#lists.size(plans.?[status == 'Đang thực hiện'])}">0</h3>
+	                </div>
+	            </div>
+
+	            <div class="stat-card">
+	                <div class="stat-icon green">
+	                    <i class="fa-solid fa-circle-check"></i>
+	                </div>
+	                <div>
+	                    <p>Hoàn thành</p>
+	                    <h3 th:text="${#lists.size(plans.?[status == 'Hoàn thành'])}">0</h3>
+	                </div>
+	            </div>
+
+	            <div class="stat-card">
+	                <div class="stat-icon orange">
+	                    <i class="fa-solid fa-clock"></i>
+	                </div>
+	                <div>
+	                    <p>Chưa bắt đầu</p>
+	                    <h3 th:text="${#lists.size(plans.?[status == 'Chưa bắt đầu'])}">0</h3>
+	                </div>
+	            </div>
+
+	        </section>
+
+	        <!-- DANH SÁCH -->
+	        <section class="plan-section">
+
+	            <div class="section-heading">
+	                <div>
+	                    <h3>Danh sách kế hoạch</h3>
+	                    <p>Quản lý các kế hoạch học tập của bạn</p>
+	                </div>
+
+	                <a th:href="@{/plans(add=true)}" class="btn-primary">
+	                    <i class="fa-solid fa-plus"></i>
+	                    Thêm kế hoạch
+	                </a>
+	            </div>
+
+	            <!-- TÌM KIẾM VÀ LỌC -->
+	            <form th:action="@{/plans}" method="get" class="filter-bar">
+
+	                <div class="search-box">
+	                    <i class="fa-solid fa-magnifying-glass"></i>
+	                    <input type="text"
+	                           name="keyword"
+	                           placeholder="Tìm kiếm tên kế hoạch..."
+	                           th:value="${keyword}">
+	                </div>
+
+	                <select name="status">
+	                    <option value="">Tất cả trạng thái</option>
+	                    <option value="Chưa bắt đầu"
+	                            th:selected="${selectedStatus == 'Chưa bắt đầu'}">
+	                        Chưa bắt đầu
+	                    </option>
+	                    <option value="Đang thực hiện"
+	                            th:selected="${selectedStatus == 'Đang thực hiện'}">
+	                        Đang thực hiện
+	                    </option>
+	                    <option value="Hoàn thành"
+	                            th:selected="${selectedStatus == 'Hoàn thành'}">
+	                        Hoàn thành
+	                    </option>
+	                </select>
+
+	                <button type="submit" class="btn-filter">
+	                    <i class="fa-solid fa-filter"></i>
+	                    Lọc
+	                </button>
+
+	                <a th:href="@{/plans}" class="btn-reset">Đặt lại</a>
+	            </form>
+
+	            <!-- CÁC THẺ KẾ HOẠCH -->
+	            <div class="plan-list">
+
+	                <div class="plan-card" th:each="p : ${plans}">
+
+	                    <div class="plan-card-top">
+	                        <div>
+	                            <span class="plan-id"
+	                                  th:text="${'Mã kế hoạch: KH' + p.id}">
+	                                Mã kế hoạch
+	                            </span>
+
+	                            <h3 th:text="${p.title}">Ôn tập Java</h3>
+	                        </div>
+
+	                        <span class="status"
+	                              th:classappend="${p.status == 'Hoàn thành'} ? ' completed' :
+	                                              (${p.status == 'Đang thực hiện'} ? ' in-progress' : ' not-started')"
+	                              th:text="${p.status}">
+	                            Đang thực hiện
+	                        </span>
+	                    </div>
+
+	                    <p class="description"
+	                       th:text="${p.description != null and !p.description.isEmpty()
+	                           ? p.description : 'Chưa có mô tả cho kế hoạch này.'}">
+	                        Mô tả kế hoạch
+	                    </p>
+
+	                    <div class="plan-info">
+	                        <div>
+	                            <i class="fa-regular fa-calendar"></i>
+	                            <span>Ngày bắt đầu:</span>
+	                            <strong th:text="${p.startDate != null
+	                                ? #temporals.format(p.startDate, 'dd/MM/yyyy')
+	                                : 'Chưa đặt'}">08/12/2026</strong>
+	                        </div>
+
+	                        <div>
+	                            <i class="fa-regular fa-calendar-check"></i>
+	                            <span>Ngày kết thúc:</span>
+	                            <strong th:text="${p.endDate != null
+	                                ? #temporals.format(p.endDate, 'dd/MM/yyyy')
+	                                : 'Chưa đặt'}">20/12/2026</strong>
+	                        </div>
+	                    </div>
+
+	                    <div class="progress-area">
+	                        <div class="progress-heading">
+	                            <span>Tiến độ hoàn thành</span>
+	                            <strong th:text="${(p.progress != null ? p.progress : 0) + '%'}">60%</strong>
+	                        </div>
+
+	                        <div class="progress-track">
+	                            <div class="progress-value"
+	                                 th:style="'width:' + ${p.progress != null ? p.progress : 0} + '%'">
+	                            </div>
+	                        </div>
+	                    </div>
+
+	                    <div class="card-actions">
+	                        <a th:href="@{/plans/detail/{id}(id=${p.id})}"
+	                           class="btn-detail">
+	                            <i class="fa-solid fa-eye"></i>
+	                            Xem chi tiết
+	                        </a>
+
+	                        <a th:href="@{/plans/edit/{id}(id=${p.id})}"
+	                           class="btn-edit">
+	                            <i class="fa-solid fa-pen"></i>
+	                            Sửa
+	                        </a>
+
+	                        <a th:href="@{/plans/delete/{id}(id=${p.id})}"
+	                           class="btn-delete"
+	                           onclick="return confirm('Bạn có chắc chắn muốn xóa kế hoạch này?')">
+	                            <i class="fa-solid fa-trash"></i>
+	                            Xóa
+	                        </a>
+	                    </div>
+
+	                </div>
+
+	                <!-- KHI CHƯA CÓ KẾ HOẠCH -->
+	                <div class="empty-state" th:if="${#lists.isEmpty(plans)}">
+	                    <i class="fa-solid fa-folder-open"></i>
+	                    <h3>Chưa có kế hoạch nào</h3>
+	                    <p>Hãy tạo kế hoạch đầu tiên để bắt đầu quản lý việc học.</p>
+	                    <a th:href="@{/plans(add=true)}" class="btn-primary">
+	                        <i class="fa-solid fa-plus"></i>
+	                        Thêm kế hoạch ngay
+	                    </a>
+	                </div>
+
+	            </div>
+
+	        </section>
+
+	    </main>
+	</div>
+
+	<!-- MODAL THÊM / SỬA -->
+	<div class="modal-overlay" th:if="${openModal}" id="planModal">
+
+	    <div class="modal-box">
+
+	        <div class="modal-heading">
+	            <div>
+	                <h2 th:text="${editing} ? 'Chỉnh sửa kế hoạch' : 'Thêm kế hoạch mới'">
+	                    Thêm kế hoạch mới
+	                </h2>
+	                <p>Nhập thông tin kế hoạch học tập của bạn.</p>
+	            </div>
+
+	            <a th:href="@{/plans}" class="close-modal">&times;</a>
+	        </div>
+
+	        <form th:action="@{/plans/save}" th:object="${plan}" method="post">
+
+	            <label>Tên kế hoạch <span>*</span></label>
+	            <input type="text" th:field="*{title}"
+	                   placeholder="Ví dụ: Ôn tập Java" required>
+
+	            <label>Mô tả</label>
+	            <textarea th:field="*{description}"
+	                      placeholder="Nhập mục tiêu và nội dung học tập"></textarea>
+
+	            <div class="form-row">
+	                <div>
+	                    <label>Ngày bắt đầu</label>
+	                    <input type="date" th:field="*{startDate}">
+	                </div>
+
+	                <div>
+	                    <label>Ngày kết thúc</label>
+	                    <input type="date" th:field="*{endDate}">
+	                </div>
+	            </div>
+
+	            <p class="error-message" th:if="${error}" th:text="${error}"></p>
+
+	            <div class="modal-actions">
+	                <a th:href="@{/plans}" class="btn-cancel">Hủy</a>
+	                <button type="submit" class="btn-save">
+	                    <i class="fa-solid fa-floppy-disk"></i>
+	                    Lưu kế hoạch
+	                </button>
+	            </div>
+
+	        </form>
+	    </div>
+	</div>
+
+	</body>
+	</html>

@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quản lý nhiệm vụ | EduPlan</title>
+
+    <link rel="stylesheet" th:href="@{/css/tasks.css}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <span>EduPlan</span>
+        </div>
+
+        <nav class="menu">
+
+            <a th:href="@{/dashboard}">
+                <i class="fa-solid fa-house"></i>
+                <span>Trang chủ</span>
+            </a>
+
+            <a th:href="@{/subjects}">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Quản lý môn học</span>
+            </a>
+
+            <a th:href="@{/plans}">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Quản lý kế hoạch</span>
+            </a>
+
+            <a class="active" th:href="@{/tasks}">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Quản lý nhiệm vụ</span>
+            </a>
+
+            <a th:href="@{/schedule}">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Lịch học</span>
+            </a>
+
+            <a th:href="@{/statistics}">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Thống kê tiến độ</span>
+            </a>
+
+            <a th:href="@{/dashboard#notifications}">
+                <i class="fa-solid fa-bell"></i>
+                <span>Thông báo</span>
+            </a>
+
+            <a th:href="@{/dashboard#documents}">
+                <i class="fa-solid fa-folder-open"></i>
+                <span>Tài liệu học tập</span>
+            </a>
+
+            <a th:href="@{/profile}">
+                <i class="fa-solid fa-user"></i>
+                <span>Thông tin cá nhân</span>
+            </a>
+
+            <a th:href="@{/login}" class="logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Đăng xuất</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <p>
+                Học hôm nay<br>
+                <strong>Thành công ngày mai!</strong>
+            </p>
+            <i class="fa-solid fa-heart heart"></i>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+		<!-- HEADER -->
+		<header class="header">
+		    <div class="header-title">
+		        <h1>Quản lý nhiệm vụ</h1>
+		        <p>Theo dõi và tìm kiếm các nhiệm vụ học tập của bạn</p>
+		    </div>
+
+		    <div class="header-right">
+		        <a th:href="@{/notifications}" class="notification-link"
+		           title="Thông báo">
+		            <i class="fa-regular fa-bell notification"></i>
+		        </a>
+
+		        <span class="user-name" th:text="${userName}">
+		            Sinh viên
+		        </span>
+		    </div>
+		</header>
+
+        <!-- THỐNG KÊ -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+                <div>
+                    <p>Tổng nhiệm vụ</p>
+                    <h2 th:text="${totalTasks}">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div>
+                    <p>Đã hoàn thành</p>
+                    <h2 th:text="${completedTasks}">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <div>
+                    <p>Chưa hoàn thành</p>
+                    <h2 th:text="${totalTasks - completedTasks}">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SEARCH AND FILTER -->
+        <section class="filter-card">
+
+            <div class="section-heading">
+                <div class="heading-icon">
+                    <i class="fa-solid fa-filter"></i>
+                </div>
+
+                <div>
+                    <h2>Tìm kiếm và bộ lọc</h2>
+                    <p>Tìm nhiệm vụ theo thông tin mong muốn</p>
+                </div>
+            </div>
+
+            <form th:action="@{/tasks}" method="get">
+
+                <div class="filter-grid">
+
+                    <div class="form-group">
+                        <label>Tên nhiệm vụ</label>
+
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <input type="text"
+                                   name="keyword"
+                                   placeholder="Nhập tên nhiệm vụ..."
+                                   th:value="${keyword}">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Môn học</label>
+
+                        <select name="subjectName">
+                            <option value="">Tất cả môn học</option>
+
+                            <option th:each="subject : ${subjects}"
+                                    th:value="${subject}"
+                                    th:text="${subject}"
+                                    th:selected="${subjectName == subject}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Hạn hoàn thành</label>
+
+                        <input type="date"
+                               name="deadline"
+                               th:value="${deadline}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mức độ ưu tiên</label>
+
+                        <select name="priority">
+                            <option value="">Tất cả mức độ</option>
+
+                            <option value="Cao"
+                                    th:selected="${priority == 'Cao'}">
+                                Cao
+                            </option>
+
+                            <option value="Trung bình"
+                                    th:selected="${priority == 'Trung bình'}">
+                                Trung bình
+                            </option>
+
+                            <option value="Thấp"
+                                    th:selected="${priority == 'Thấp'}">
+                                Thấp
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Trạng thái</label>
+
+                        <select name="status">
+                            <option value="">Tất cả trạng thái</option>
+
+                            <option value="Chưa hoàn thành"
+                                    th:selected="${status == 'Chưa hoàn thành'}">
+                                Chưa hoàn thành
+                            </option>
+
+                            <option value="Đang thực hiện"
+                                    th:selected="${status == 'Đang thực hiện'}">
+                                Đang thực hiện
+                            </option>
+
+                            <option value="Hoàn thành"
+                                    th:selected="${status == 'Hoàn thành'}">
+                                Hoàn thành
+                            </option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="filter-actions">
+
+                    <button type="submit" class="search-btn">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Tìm kiếm
+                    </button>
+
+                    <a th:href="@{/tasks}" class="reset-btn">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        Đặt lại
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- TASK TABLE -->
+        <section class="table-card">
+
+            <div class="table-heading">
+
+                <div>
+                    <h2>Danh sách nhiệm vụ</h2>
+                    <p>Quản lý và cập nhật tiến độ các nhiệm vụ học tập</p>
+                </div>
+
+                <span class="task-count">
+                    <i class="fa-solid fa-list"></i>
+                    <span th:text="${#lists.size(tasks)} + ' nhiệm vụ'">
+                        0 nhiệm vụ
+                    </span>
+                </span>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Tên nhiệm vụ</th>
+                        <th>Môn học</th>
+                        <th>Hạn hoàn thành</th>
+                        <th>Ưu tiên</th>
+                        <th>Trạng thái</th>
+                        <th>Cập nhật</th>
+                        <th>Thao tác</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="task, stat : ${tasks}">
+
+                        <td th:text="${stat.count}">1</td>
+
+                        <td class="task-name"
+                            th:text="${task.taskName}">
+                            Tên nhiệm vụ
+                        </td>
+
+                        <td th:text="${task.subjectName != null
+                            and !#strings.isEmpty(task.subjectName)
+                            ? task.subjectName : 'Chưa cập nhật'}">
+                            Môn học
+                        </td>
+
+                        <td>
+
+                            <span th:if="${task.deadline != null}"
+                                  th:text="${#temporals.format(task.deadline, 'dd/MM/yyyy')}"
+                                  th:classappend="${task.deadline.isBefore(today)
+                                      and task.status != 'Hoàn thành'
+                                      ? ' overdue' : ''}">
+                                01/01/2026
+                            </span>
+
+                            <span th:if="${task.deadline == null}">
+                                Chưa cập nhật
+                            </span>
+
+                            <small th:if="${task.deadline != null
+                                and task.deadline.isBefore(today)
+                                and task.status != 'Hoàn thành'}"
+                                   class="overdue-text">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                Quá hạn
+                            </small>
+
+                        </td>
+
+                        <td>
+
+                            <span class="priority"
+                                  th:classappend="${task.priority == 'Cao'
+                                      ? ' high'
+                                      : (task.priority == 'Thấp'
+                                      ? ' low' : ' medium')}"
+                                  th:text="${task.priority}">
+                                Trung bình
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <span class="status"
+                                  th:classappend="${task.status == 'Hoàn thành'
+                                      ? ' completed'
+                                      : (task.status == 'Đang thực hiện'
+                                      ? ' doing' : ' pending')}"
+                                  th:text="${task.status}">
+                                Chưa hoàn thành
+                            </span>
+
+                        </td>
+
+                        <!-- UPDATE STATUS -->
+                        <td>
+
+                            <form th:action="@{/tasks/status/{id}(id=${task.id})}"
+                                  method="post"
+                                  class="status-form">
+
+                                <select name="status">
+
+                                    <option value="Chưa hoàn thành"
+                                            th:selected="${task.status == 'Chưa hoàn thành'}">
+                                        Chưa bắt đầu
+                                    </option>
+
+                                    <option value="Đang thực hiện"
+                                            th:selected="${task.status == 'Đang thực hiện'}">
+                                        Đang thực hiện
+                                    </option>
+
+                                    <option value="Hoàn thành"
+                                            th:selected="${task.status == 'Hoàn thành'}">
+                                        Hoàn thành
+                                    </option>
+
+                                </select>
+
+                                <button type="submit" class="update-btn">
+                                    <i class="fa-solid fa-floppy-disk"></i>
+                                    Lưu
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                        <!-- DELETE -->
+                        <td>
+
+                            <form th:action="@{/tasks/delete/{id}(id=${task.id})}"
+                                  method="post"
+                                  onsubmit="return confirm('Bạn có chắc muốn xóa nhiệm vụ này?');">
+
+                                <button type="submit" class="delete-btn">
+                                    <i class="fa-solid fa-trash"></i>
+                                    Xóa
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(tasks)}">
+
+                        <td colspan="8" class="empty">
+
+                            <div class="empty-icon">
+                                <i class="fa-solid fa-folder-open"></i>
+                            </div>
+
+                            <p>Không tìm thấy nhiệm vụ phù hợp.</p>
+
+                            <span>Hãy thử thay đổi từ khóa hoặc bộ lọc.</span>
+
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
